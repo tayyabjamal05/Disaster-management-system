@@ -1,0 +1,26 @@
+# ============================================================
+# DISASTER AI - Backend Requirements
+# Install with:  python -m pip install -r requirements.txt
+# ============================================================
+
+# --- Web framework ---
+Flask>=3.0
+flask-cors>=4.0
+Werkzeug>=3.0
+
+# --- Database / ORM (SQLite by default, PostgreSQL via DATABASE_URL) ---
+SQLAlchemy>=2.0
+psycopg2-binary>=2.9          # PostgreSQL driver (only needed for PostgreSQL)
+
+# --- Server-side sessions ---
+Flask-Session>=0.7
+
+# --- Configuration ---
+python-dotenv>=1.0
+
+# --- Machine Learning / data pipeline (existing models) ---
+joblib>=1.3
+numpy>=1.26
+pandas>=2.0
+scikit-learn>=1.3
+xgboost>=2.0

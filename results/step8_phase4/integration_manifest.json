@@ -1,0 +1,196 @@
+{
+  "timestamp": "20261216_014647",
+  "backup_dir": "models\\production_backup_20261216_014647",
+  "backed_up": [
+    "earthquakes_bundle.joblib",
+    "landslide_bundle.joblib",
+    "heatwave_bundle.joblib",
+    "drought_bundle.joblib",
+    "flood_bundle.joblib"
+  ],
+  "integrated": [
+    {
+      "disaster": "earthquakes",
+      "classifier_slot": "XGBoost",
+      "candidate_file": "earthquakes_classification_balanced_xgb_tuned.joblib",
+      "algorithm": "tuned XGBoost + balanced sample weights",
+      "class_weight_vector": [
+        0.8,
+        0.4,
+        2.5
+      ],
+      "wrapped_decision": true,
+      "n_features": 22,
+      "classifier_slots_after": [
+        "Logistic Regression",
+        "Decision Tree",
+        "Random Forest",
+        "XGBoost"
+      ]
+    },
+    {
+      "disaster": "heatwave",
+      "classifier_slot": "Random Forest",
+      "candidate_file": "heatwave_classification_balanced_rf.joblib",
+      "algorithm": "RandomForest class_weight=balanced_subsample",
+      "class_weight_vector": [
+        1.0,
+        1.0
+      ],
+      "wrapped_decision": false,
+      "n_features": 18,
+      "classifier_slots_after": [
+        "Logistic Regression",
+        "Decision Tree",
+        "Random Forest",
+        "XGBoost"
+      ]
+    }
+  ],
+  "retained": {
+    "classification": [
+      "landslide",
+      "flood",
+      "drought"
+    ],
+    "regression": [
+      "earthquakes",
+      "landslide",
+      "heatwave",
+      "drought",
+      "flood"
+    ]
+  },
+  "verify_reload": {
+    "earthquakes": {
+      "classifiers": [
+        "Logistic Regression",
+        "Decision Tree",
+        "Random Forest",
+        "XGBoost"
+      ],
+      "regressors": [
+        "Linear Regression",
+        "Decision Tree Regressor",
+        "Random Forest Regressor",
+        "XGBoost Regressor"
+      ],
+      "sample_pred_class": {
+        "Logistic Regression": 0,
+        "Decision Tree": 0,
+        "Random Forest": 0,
+        "XGBoost": 0
+      },
+      "sample_pred_reg": {
+        "Linear Regression": 4.1844,
+        "Decision Tree Regressor": 4.1908,
+        "Random Forest Regressor": 4.2546,
+        "XGBoost Regressor": 4.2298
+      }
+    },
+    "landslide": {
+      "classifiers": [
+        "Logistic Regression",
+        "Decision Tree",
+        "Random Forest",
+        "XGBoost"
+      ],
+      "regressors": [
+        "Linear Regression",
+        "Decision Tree Regressor",
+        "Random Forest Regressor",
+        "XGBoost Regressor"
+      ],
+      "sample_pred_class": {
+        "Logistic Regression": 1,
+        "Decision Tree": 1,
+        "Random Forest": 1,
+        "XGBoost": 1
+      },
+      "sample_pred_reg": {
+        "Linear Regression": 2.0457,
+        "Decision Tree Regressor": 1.4976,
+        "Random Forest Regressor": 1.6359,
+        "XGBoost Regressor": 2.0179
+      }
+    },
+    "heatwave": {
+      "classifiers": [
+        "Logistic Regression",
+        "Decision Tree",
+        "Random Forest",
+        "XGBoost"
+      ],
+      "regressors": [
+        "Linear Regression",
+        "Decision Tree Regressor",
+        "Random Forest Regressor",
+        "XGBoost Regressor"
+      ],
+      "sample_pred_class": {
+        "Logistic Regression": 0,
+        "Decision Tree": 0,
+        "Random Forest": 0,
+        "XGBoost": 0
+      },
+      "sample_pred_reg": {
+        "Linear Regression": 30.763,
+        "Decision Tree Regressor": 30.89,
+        "Random Forest Regressor": 30.8523,
+        "XGBoost Regressor": 31.4799
+      }
+    },
+    "drought": {
+      "classifiers": [
+        "Logistic Regression",
+        "Decision Tree",
+        "Random Forest",
+        "XGBoost"
+      ],
+      "regressors": [
+        "Linear Regression",
+        "Decision Tree Regressor",
+        "Random Forest Regressor",
+        "XGBoost Regressor"
+      ],
+      "sample_pred_class": {
+        "Logistic Regression": 0,
+        "Decision Tree": 0,
+        "Random Forest": 0,
+        "XGBoost": 0
+      },
+      "sample_pred_reg": {
+        "Linear Regression": -0.0041,
+        "Decision Tree Regressor": -0.0006,
+        "Random Forest Regressor": 0.0608,
+        "XGBoost Regressor": 0.0986
+      }
+    },
+    "flood": {
+      "classifiers": [
+        "Logistic Regression",
+        "Decision Tree",
+        "Random Forest",
+        "XGBoost"
+      ],
+      "regressors": [
+        "Linear Regression",
+        "Decision Tree Regressor",
+        "Random Forest Regressor",
+        "XGBoost Regressor"
+      ],
+      "sample_pred_class": {
+        "Logistic Regression": 0,
+        "Decision Tree": 0,
+        "Random Forest": 0,
+        "XGBoost": 0
+      },
+      "sample_pred_reg": {
+        "Linear Regression": 2.9136,
+        "Decision Tree Regressor": 1.9972,
+        "Random Forest Regressor": 1.4625,
+        "XGBoost Regressor": 1.634
+      }
+    }
+  }
+}

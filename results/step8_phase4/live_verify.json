@@ -1,0 +1,263 @@
+{
+  "pass": 50,
+  "fail": 0,
+  "results": [
+    {
+      "name": "GET /api/health -> 200",
+      "ok": true,
+      "detail": "got 200"
+    },
+    {
+      "name": "health reports 5 loaded models",
+      "ok": true,
+      "detail": "loaded_models=['earthquakes', 'landslide', 'heatwave', 'drought', 'flood']"
+    },
+    {
+      "name": "authenticated session established",
+      "ok": true,
+      "detail": "demo.analyst -> 200"
+    },
+    {
+      "name": "POST /api/predict/flood unauthenticated -> 401",
+      "ok": true,
+      "detail": "got 401"
+    },
+    {
+      "name": "GET /api/models -> 200",
+      "ok": true,
+      "detail": "got 200"
+    },
+    {
+      "name": "earthquakes: 4 classifier + 4 regressor slots preserved",
+      "ok": true,
+      "detail": "clf=['Logistic Regression', 'Decision Tree', 'Random Forest', 'XGBoost']"
+    },
+    {
+      "name": "landslide: 4 classifier + 4 regressor slots preserved",
+      "ok": true,
+      "detail": "clf=['Logistic Regression', 'Decision Tree', 'Random Forest', 'XGBoost']"
+    },
+    {
+      "name": "heatwave: 4 classifier + 4 regressor slots preserved",
+      "ok": true,
+      "detail": "clf=['Logistic Regression', 'Decision Tree', 'Random Forest', 'XGBoost']"
+    },
+    {
+      "name": "drought: 4 classifier + 4 regressor slots preserved",
+      "ok": true,
+      "detail": "clf=['Logistic Regression', 'Decision Tree', 'Random Forest', 'XGBoost']"
+    },
+    {
+      "name": "flood: 4 classifier + 4 regressor slots preserved",
+      "ok": true,
+      "detail": "clf=['Logistic Regression', 'Decision Tree', 'Random Forest', 'XGBoost']"
+    },
+    {
+      "name": "POST /api/predict/earthquakes (defaults) -> 200",
+      "ok": true,
+      "detail": "got 200"
+    },
+    {
+      "name": "earthquakes: response schema complete",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "earthquakes: regression raw_value numeric",
+      "ok": true,
+      "detail": "raw=4.3464"
+    },
+    {
+      "name": "POST /api/predict/landslide (defaults) -> 200",
+      "ok": true,
+      "detail": "got 200"
+    },
+    {
+      "name": "landslide: response schema complete",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "landslide: regression raw_value numeric",
+      "ok": true,
+      "detail": "raw=1.4309"
+    },
+    {
+      "name": "POST /api/predict/heatwave (defaults) -> 200",
+      "ok": true,
+      "detail": "got 200"
+    },
+    {
+      "name": "heatwave: response schema complete",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "heatwave: regression raw_value numeric",
+      "ok": true,
+      "detail": "raw=33.8448"
+    },
+    {
+      "name": "POST /api/predict/drought (defaults) -> 200",
+      "ok": true,
+      "detail": "got 200"
+    },
+    {
+      "name": "drought: response schema complete",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "drought: regression raw_value numeric",
+      "ok": true,
+      "detail": "raw=-0.0041"
+    },
+    {
+      "name": "POST /api/predict/flood (defaults) -> 200",
+      "ok": true,
+      "detail": "got 200"
+    },
+    {
+      "name": "flood: response schema complete",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "flood: regression raw_value numeric",
+      "ok": true,
+      "detail": "raw=2.5771"
+    },
+    {
+      "name": "earthquake clf_model=XGBoost -> 200",
+      "ok": true,
+      "detail": "got 200"
+    },
+    {
+      "name": "earthquake XGBoost is the model actually used",
+      "ok": true,
+      "detail": "model_used=XGBoost"
+    },
+    {
+      "name": "earthquake XGBoost probabilities present (3 classes)",
+      "ok": true,
+      "detail": "probs={'0': 0.7772, '1': 0.2226, '2': 0.0001}"
+    },
+    {
+      "name": "earthquake XGBoost probabilities ~ sum to 1",
+      "ok": true,
+      "detail": "sum=1.0"
+    },
+    {
+      "name": "earthquake retained Random Forest slot still serves -> 200",
+      "ok": true,
+      "detail": "got 200"
+    },
+    {
+      "name": "heatwave default prediction -> 200",
+      "ok": true,
+      "detail": "got 200"
+    },
+    {
+      "name": "heatwave default model is Random Forest (integrated candidate)",
+      "ok": true,
+      "detail": "model_used=Random Forest"
+    },
+    {
+      "name": "GET /api/feature-importance/earthquakes -> 200",
+      "ok": true,
+      "detail": "got 200"
+    },
+    {
+      "name": "XGBoost (wrapped) feature importances exposed",
+      "ok": true,
+      "detail": "xgb_features=22"
+    },
+    {
+      "name": "Random Forest importances still exposed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "regressor importances still exposed",
+      "ok": true,
+      "detail": "regressors=['Random Forest Regressor', 'XGBoost Regressor']"
+    },
+    {
+      "name": "POST /api/predict/batch (earthquakes, 2 rows) -> 200",
+      "ok": true,
+      "detail": "got 200"
+    },
+    {
+      "name": "batch processed_rows == 2",
+      "ok": true,
+      "detail": "processed_rows=2"
+    },
+    {
+      "name": "batch preview carries Prediction_Class / Risk_Level",
+      "ok": true,
+      "detail": "keys=['Prediction_Class', 'Regression_Output', 'Risk_Level', 'depth', 'latitude', 'longitude']"
+    },
+    {
+      "name": "POST /api/predict/batch (heatwave) -> 200",
+      "ok": true,
+      "detail": "got 200"
+    },
+    {
+      "name": "unknown disaster -> 400",
+      "ok": true,
+      "detail": "got 400"
+    },
+    {
+      "name": "batch without file -> 400",
+      "ok": true,
+      "detail": "got 400"
+    },
+    {
+      "name": "batch unknown disaster -> 400",
+      "ok": true,
+      "detail": "got 400"
+    },
+    {
+      "name": "malformed feature values handled gracefully -> 200",
+      "ok": true,
+      "detail": "got 200"
+    },
+    {
+      "name": "malformed-input response still schema-complete",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "malformed JSON body handled -> 200 (defaults)",
+      "ok": true,
+      "detail": "got 200"
+    },
+    {
+      "name": "earthquake clf_model='Logistic Regression' served",
+      "ok": true,
+      "detail": "got 200"
+    },
+    {
+      "name": "earthquake clf_model='Decision Tree' served",
+      "ok": true,
+      "detail": "got 200"
+    },
+    {
+      "name": "earthquake clf_model='Random Forest' served",
+      "ok": true,
+      "detail": "got 200"
+    },
+    {
+      "name": "earthquake clf_model='XGBoost' served",
+      "ok": true,
+      "detail": "got 200"
+    }
+  ],
+  "default_predictions_ok": {
+    "earthquakes": true,
+    "landslide": true,
+    "heatwave": true,
+    "drought": true,
+    "flood": true
+  }
+}

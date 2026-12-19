@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - DISASTER AI</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Icons (Lucide) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Stylesheets (shared design system + auth page styles) -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="login-body">
+  <!-- Theme toggle (consistent with dashboard) -->
+  <button class="theme-toggle-btn login-theme-toggle" id="themeToggleBtn" title="Toggle Light/Dark Theme">
+    <i data-lucide="moon" id="themeIcon"></i>
+  </button>
+
+  <div class="login-shell">
+    <!-- LEFT: BRANDING HERO -->
+    <aside class="login-hero">
+      <div class="hero-glow hero-glow-1"></div>
+      <div class="hero-glow hero-glow-2"></div>
+
+      <div class="hero-inner">
+        <div class="brand-logo">
+          <div class="logo-shield">
+            <i data-lucide="shield-alert" class="logo-icon"></i>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">DISASTER <span class="accent-cyan">AI</span></span>
+            <span class="brand-subtitle">Multi-Hazard Intelligence</span>
+          </div>
+        </div>
+
+        <h1 class="hero-title">Multi-Disaster Intelligence &amp; Prediction System</h1>
+        <p class="hero-subtitle">
+          Secure command console for environmental hazard analytics, live model inference,
+          and cross-domain machine learning benchmarks.
+        </p>
+
+        <!-- Project-themed disaster monitoring illustration -->
+        <figure class="hero-visual">
+          <img
+            src="assets/login-hero.jpg"
+            alt="Global disaster monitoring and multi-hazard intelligence visualization"
+            loading="lazy">
+        </figure>
+
+        <div class="hero-footer">
+          <span class="status-indicator-dot online"></span>
+          <span>Core ML Online · 5/5 Models Active</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT: LOGIN / SIGNUP FORM -->
+    <main class="login-panel">
+      <div class="login-card">
+        <div class="login-head">
+          <h2 id="authHeading">Sign in to your account</h2>
+          <p id="authSubheading">Authorized personnel access only</p>
+        </div>
+
+        <!-- Login / Signup toggle -->
+        <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+          <button type="button" class="auth-tab active" id="tabLogin" role="tab" aria-selected="true">Sign In</button>
+          <button type="button" class="auth-tab" id="tabSignup" role="tab" aria-selected="false">Sign Up</button>
+        </div>
+
+        <form id="authForm" class="login-form" novalidate>
+          <div class="login-field signup-only" id="nameField" style="display:none">
+            <label for="authName">Full name</label>
+            <div class="input-wrap" id="nameWrap">
+              <i data-lucide="user" class="input-icon"></i>
+              <input id="authName" type="text" class="login-input"
+                     placeholder="Jane Operator" autocomplete="name">
+            </div>
+          </div>
+
+          <div class="login-field">
+            <label for="authEmail">Email address</label>
+            <div class="input-wrap" id="emailWrap">
+              <i data-lucide="mail" class="input-icon"></i>
+              <input id="authEmail" type="email" class="login-input"
+                     placeholder="you@disaster.ai" autocomplete="username" required>
+            </div>
+          </div>
+
+          <div class="login-field">
+            <div class="field-label-row">
+              <label for="authPassword">Password</label>
+              <a href="#" class="field-link login-only" id="forgotLink">Forgot password?</a>
+            </div>
+            <div class="input-wrap" id="passwordWrap">
+              <i data-lucide="lock" class="input-icon"></i>
+              <input id="authPassword" type="password" class="login-input"
+                     placeholder="••••••••" autocomplete="current-password" required>
+              <button type="button" class="input-toggle" id="togglePassword" aria-label="Show password">
+                <i data-lucide="eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <label class="remember-row login-only" id="rememberRow">
+            <input type="checkbox" id="rememberMe">
+            <span>Keep me signed in on this device</span>
+          </label>
+
+          <div class="login-error" id="authError" role="alert"></div>
+
+          <button type="submit" class="login-submit" id="authSubmitBtn">
+            <i data-lucide="log-in" class="btn-icon" id="authSubmitIcon"></i>
+            <span id="authSubmitText">Sign In</span>
+          </button>
+        </form>
+
+        <p class="login-footnote" id="authFootnote">
+          New to DISASTER AI? <a href="#" class="field-link" id="switchModeLink">Create an account</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Theme controller (shared with dashboard) -->
+  <script src="js/theme.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Theme (reuses the same localStorage key as the dashboard)
+      window.ThemeManager.init();
+
+      const form = document.getElementById("authForm");
+      const nameInput = document.getElementById("authName");
+      const emailInput = document.getElementById("authEmail");
+      const passwordInput = document.getElementById("authPassword");
+      const nameWrap = document.getElementById("nameWrap");
+      const emailWrap = document.getElementById("emailWrap");
+      const passwordWrap = document.getElementById("passwordWrap");
+      const errorBox = document.getElementById("authError");
+      const submitBtn = document.getElementById("authSubmitBtn");
+      const submitText = document.getElementById("authSubmitText");
+      const rememberMe = document.getElementById("rememberMe");
+      const heading = document.getElementById("authHeading");
+      const subheading = document.getElementById("authSubheading");
+      const footnote = document.getElementById("authFootnote");
+      const tabLogin = document.getElementById("tabLogin");
+      const tabSignup = document.getElementById("tabSignup");
+      const nameField = document.getElementById("nameField");
+      const rememberRow = document.getElementById("rememberRow");
+      const forgotLink = document.getElementById("forgotLink");
+
+      let mode = "login";
+
+      if (window.lucide) window.lucide.createIcons();
+
+      // Pre-fill remembered email
+      const rememberedEmail = localStorage.getItem("disaster_ai_email");
+      if (rememberedEmail) {
+        emailInput.value = rememberedEmail;
+        rememberMe.checked = true;
+      }
+
+      // If already signed in, the server redirects /login -> /, but guard anyway.
+      window.API.me().then((data) => {
+        if (data && data.authenticated) window.location.replace("/");
+      });
+
+      [emailInput, passwordInput, nameInput].forEach((input) => {
+        input.addEventListener("input", clearError);
+      });
+
+      function showError(message) {
+        errorBox.innerHTML = `<i data-lucide="alert-circle"></i><span>${message}</span>`;
+        errorBox.classList.add("show");
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function clearError() {
+        errorBox.classList.remove("show");
+        errorBox.innerHTML = "";
+        [nameWrap, emailWrap, passwordWrap].forEach((w) => w.classList.remove("has-error"));
+      }
+
+      document.getElementById("togglePassword").addEventListener("click", () => {
+        const isHidden = passwordInput.type === "password";
+        passwordInput.type = isHidden ? "text" : "password";
+        document.getElementById("togglePassword").innerHTML =
+          `<i data-lucide="${isHidden ? "eye-off" : "eye"}"></i>`;
+        if (window.lucide) window.lucide.createIcons();
+      });
+
+      forgotLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        showError("Password recovery is not configured in this build.");
+      });
+
+      function setMode(next) {
+        mode = next;
+        clearError();
+        const isSignup = mode === "signup";
+
+        tabLogin.classList.toggle("active", !isSignup);
+        tabSignup.classList.toggle("active", isSignup);
+        tabLogin.setAttribute("aria-selected", String(!isSignup));
+        tabSignup.setAttribute("aria-selected", String(isSignup));
+
+        heading.textContent = isSignup ? "Create your account" : "Sign in to your account";
+        subheading.textContent = isSignup
+          ? "Register for secure console access"
+          : "Authorized personnel access only";
+
+        nameField.style.display = isSignup ? "" : "none";
+        rememberRow.style.display = isSignup ? "none" : "";
+        forgotLink.style.display = isSignup ? "none" : "";
+
+        submitText.textContent = isSignup ? "Create Account" : "Sign In";
+        document.getElementById("authSubmitIcon").setAttribute(
+          "data-lucide", isSignup ? "user-plus" : "log-in"
+        );
+
+        footnote.innerHTML = isSignup
+          ? 'Already have an account? <a href="#" class="field-link" id="switchModeLink">Sign in</a>'
+          : 'New to DISASTER AI? <a href="#" class="field-link" id="switchModeLink">Create an account</a>';
+
+        document.getElementById("switchModeLink").addEventListener("click", (e) => {
+          e.preventDefault();
+          setMode(isSignup ? "login" : "signup");
+        });
+
+        passwordInput.setAttribute("autocomplete", isSignup ? "new-password" : "current-password");
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      tabLogin.addEventListener("click", () => setMode("login"));
+      tabSignup.addEventListener("click", () => setMode("signup"));
+      document.getElementById("switchModeLink").addEventListener("click", (e) => {
+        e.preventDefault();
+        setMode("signup");
+      });
+
+      function setLoading(isLoading) {
+        submitBtn.disabled = isLoading;
+        if (isLoading) {
+          document.getElementById("authSubmitIcon").outerHTML =
+            `<span class="spinner" id="authSubmitIcon"></span>`;
+          submitText.textContent = mode === "signup" ? "Creating account…" : "Authenticating…";
+        } else {
+          document.getElementById("authSubmitIcon").outerHTML =
+            `<i data-lucide="${mode === "signup" ? "user-plus" : "log-in"}" class="btn-icon" id="authSubmitIcon"></i>`;
+          submitText.textContent = mode === "signup" ? "Create Account" : "Sign In";
+          if (window.lucide) window.lucide.createIcons();
+        }
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearError();
+
+        const fullName = nameInput.value.trim();
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (mode === "signup" && fullName.length < 2) {
+          nameWrap.classList.add("has-error");
+          showError("Please enter your full name (at least 2 characters).");
+          return;
+        }
+        if (!emailPattern.test(email)) {
+          emailWrap.classList.add("has-error");
+          showError("Please enter a valid email address.");
+          return;
+        }
+        if (password.length < 8) {
+          passwordWrap.classList.add("has-error");
+          showError("Password must be at least 8 characters long.");
+          return;
+        }
+
+        setLoading(true);
+        try {
+          if (mode === "signup") {
+            await window.API.signup(fullName, email, password);
+          } else {
+            await window.API.login(email, password);
+          }
+
+          if (rememberMe.checked && mode === "login") {
+            localStorage.setItem("disaster_ai_email", email);
+          } else if (mode === "login") {
+            localStorage.removeItem("disaster_ai_email");
+          }
+          window.location.href = "/";
+        } catch (err) {
+          setLoading(false);
+          showError(err.message || "Authentication failed. Please try again.");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

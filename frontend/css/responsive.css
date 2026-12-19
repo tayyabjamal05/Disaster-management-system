@@ -1,0 +1,140 @@
+/* ==============================================================
+   DISASTER AI - RESPONSIVE STYLESHEET
+   Mobile, Tablet, Desktop Media Queries & Breakpoints
+   ============================================================== */
+
+@media (max-width: 1300px) {
+  .prediction-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .cm-display-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 992px) {
+  :root {
+    --sidebar-width: 260px;
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
+  }
+
+  .sidebar-close-btn {
+    display: block;
+  }
+
+  .sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(2px);
+    z-index: 90;
+    display: none;
+  }
+
+  .sidebar-backdrop.active {
+    display: block;
+  }
+
+  .main-wrapper {
+    margin-left: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .menu-toggle-btn {
+    display: flex;
+  }
+
+  .topbar {
+    padding: 0 20px;
+  }
+
+  .content-body {
+    padding: 20px;
+  }
+
+  .prediction-page-header {
+    padding: 18px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .topbar-left .page-title-box {
+    display: none;
+  }
+
+  .kpi-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form-row-2, .form-row-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .regression-metric-box {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-body {
+    height: 260px;
+  }
+
+  .disaster-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .content-body {
+    padding: 14px;
+  }
+
+  .topbar {
+    padding: 0 14px;
+  }
+
+  .api-status-pill .pill-text {
+    display: none;
+  }
+
+  .header-prefill-actions {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+
+  .toast-container {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .toast {
+    min-width: unset;
+    width: 100%;
+  }
+}

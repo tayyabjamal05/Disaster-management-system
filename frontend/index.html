@@ -1,0 +1,2537 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DISASTER AI - Multi-Disaster Intelligence & Prediction System</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Icons (Lucide) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+  <!-- Leaflet.js - Interactive GIS base map (OpenStreetMap) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo">
+          <div class="logo-shield">
+            <i data-lucide="shield-alert" class="logo-icon"></i>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">DISASTER <span class="accent-cyan">AI</span></span>
+            <span class="brand-subtitle">Multi-Hazard Intelligence</span>
+          </div>
+        </div>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close sidebar">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-status-banner">
+        <div class="status-indicator-dot online"></div>
+        <div class="status-meta">
+          <span class="status-name" id="systemStatusText">Core ML Online</span>
+          <span class="status-detail" id="systemUptimeText">5/5 Models Active</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <!-- Section: Overview -->
+        <div class="nav-group-label">OVERVIEW</div>
+        <a href="#dashboard" class="nav-item active" data-page="dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Main Dashboard</span>
+        </a>
+
+        <!-- Section: Incident Management -->
+        <div class="nav-group-label">INCIDENT MANAGEMENT</div>
+        <a href="#disasters" class="nav-item" data-page="disasters">
+          <i data-lucide="clipboard-list"></i>
+          <span>Disaster Records</span>
+        </a>
+        <a href="#map" class="nav-item" data-page="map">
+          <i data-lucide="map"></i>
+          <span>Disaster GIS Map</span>
+        </a>
+
+        <!-- Section: Hazard Predictions -->
+        <div class="nav-group-label">DISASTER PREDICTION</div>
+        <a href="#flood" class="nav-item" data-page="flood">
+          <i data-lucide="waves"></i>
+          <span>Flood Inundation</span>
+        </a>
+        <a href="#earthquake" class="nav-item" data-page="earthquake">
+          <i data-lucide="activity"></i>
+          <span>Earthquake Analysis</span>
+        </a>
+        <a href="#landslide" class="nav-item" data-page="landslide">
+          <i data-lucide="mountain"></i>
+          <span>Landslide Hazard</span>
+        </a>
+        <a href="#drought" class="nav-item" data-page="drought">
+          <i data-lucide="sun-medium"></i>
+          <span>Drought Severity</span>
+        </a>
+        <a href="#heatwave" class="nav-item" data-page="heatwave">
+          <i data-lucide="flame"></i>
+          <span>Heatwave Forecast</span>
+        </a>
+
+        <!-- Section: Analytics -->
+        <div class="nav-group-label">MODEL ANALYTICS</div>
+        <a href="#classification" class="nav-item" data-page="classification">
+          <i data-lucide="check-circle-2"></i>
+          <span>Classification Models</span>
+        </a>
+        <a href="#regression" class="nav-item" data-page="regression">
+          <i data-lucide="trending-up"></i>
+          <span>Regression Models</span>
+        </a>
+
+        <!-- Section: Data & Reports -->
+        <div class="nav-group-label">SYSTEM ARCHIVES</div>
+        <a href="#datasets" class="nav-item" data-page="datasets">
+          <i data-lucide="database"></i>
+          <span>Dataset Management</span>
+        </a>
+        <a href="#results" class="nav-item" data-page="results">
+          <i data-lucide="file-bar-chart"></i>
+          <span>Results & Reports</span>
+        </a>
+        <!-- Admin-only: revealed by auth.js when the signed-in user is an admin -->
+        <a href="#login-history" class="nav-item hidden" data-page="login-history" id="navLoginHistory">
+          <i data-lucide="shield-check"></i>
+          <span>Login History</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="system-badge">
+          <i data-lucide="cpu" class="badge-icon"></i>
+          <div class="badge-info">
+            <span class="badge-title">Scikit-Learn & XGB</span>
+            <span class="badge-ver">Production Pipeline v2.4</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <div class="main-wrapper">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle-btn" id="menuToggleBtn" aria-label="Toggle menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="page-title-box">
+            <h1 class="page-main-heading" id="currentPageHeading">Main Dashboard</h1>
+            <p class="page-sub-heading" id="currentPageSubheading">Real-time Environmental Monitoring & Machine Learning Analytics</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Live API pill -->
+          <div class="api-status-pill" id="apiStatusPill">
+            <span class="pill-dot"></span>
+            <span class="pill-text">API Connected</span>
+          </div>
+
+          <!-- Theme toggle -->
+          <button class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Light/Dark Theme">
+            <i data-lucide="moon" id="themeIcon"></i>
+          </button>
+
+          <!-- Quick Action -->
+          <button class="btn-refresh" id="quickRefreshBtn" title="Refresh Telemetry">
+            <i data-lucide="refresh-cw"></i>
+          </button>
+
+          <!-- Signed-in account menu -->
+          <div class="user-menu" id="userMenu">
+            <button class="user-chip" id="userMenuBtn" title="Account">
+              <span class="user-avatar" id="userAvatar">DA</span>
+              <span class="user-meta">
+                <span class="user-name" id="userName">Operator</span>
+                <span class="user-email" id="userEmail">—</span>
+              </span>
+              <i data-lucide="chevron-down" class="user-caret"></i>
+            </button>
+            <div class="user-dropdown" id="userDropdown">
+              <button class="user-dropdown-item" id="logoutBtn">
+                <i data-lucide="log-out"></i>
+                <span>Sign out</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- VIEW CONTAINER -->
+      <main class="content-body">
+        
+        <!-- ============================================================== -->
+        <!-- VIEW 1: DASHBOARD -->
+        <!-- ============================================================== -->
+        <section id="view-dashboard" class="page-view active">
+          <!-- Top 5 Stat KPI Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-blue-subtle text-blue">
+                <i data-lucide="database"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Total Dataset Records</span>
+                <h3 class="kpi-value" id="kpiTotalRecords">338,184</h3>
+                <span class="kpi-trend text-success"><i data-lucide="arrow-up-right"></i> 5 Validated Corpora</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-cyan-subtle text-cyan">
+                <i data-lucide="layers"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Disaster Categories</span>
+                <h3 class="kpi-value" id="kpiDisasterCats">5</h3>
+                <span class="kpi-trend text-blue">Multi-Hazard Coverage</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-emerald-subtle text-emerald">
+                <i data-lucide="git-branch"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Classification Models</span>
+                <h3 class="kpi-value" id="kpiClfModels">4</h3>
+                <span class="kpi-trend text-success">LogReg, DT, RF, XGB</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-amber-subtle text-amber">
+                <i data-lucide="trending-up"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Regression Models</span>
+                <h3 class="kpi-value" id="kpiRegModels">4</h3>
+                <span class="kpi-trend text-amber">Continuous Severity Gauges</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-purple-subtle text-purple">
+                <i data-lucide="zap"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Inference Activity</span>
+                <h3 class="kpi-value" id="kpiInferenceCount">Active</h3>
+                <span class="kpi-trend text-purple">Sub-millisecond Latency</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Five Disaster Overview Cards -->
+          <div class="section-title-bar mt-6">
+            <div>
+              <h2 class="section-heading">Multi-Disaster Core Domains</h2>
+              <p class="section-subheading">Operational status, verified dataset sizes, and validated model performance per domain</p>
+            </div>
+          </div>
+
+          <div class="disaster-cards-grid" id="dashboardDisasterCards">
+            <!-- Dynamically populated or server-rendered cards -->
+          </div>
+
+          <!-- Dashboard Charts Section -->
+          <div class="section-title-bar mt-8">
+            <div>
+              <h2 class="section-heading">Cross-Domain Analytics & Model Benchmarks</h2>
+              <p class="section-subheading">Performance distributions, dataset scale, and comparative accuracy across the 5 domains</p>
+            </div>
+          </div>
+
+          <div class="chart-row-2">
+            <div class="card chart-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h3 class="card-title">Dataset Distribution by Disaster</h3>
+                  <p class="card-subtitle">Validated observations across processed clean corpora</p>
+                </div>
+                <div class="card-actions">
+                  <span class="badge badge-neutral">Clean Samples</span>
+                </div>
+              </div>
+              <div class="card-body chart-body">
+                <canvas id="chartDatasetDistribution"></canvas>
+              </div>
+            </div>
+
+            <div class="card chart-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h3 class="card-title">Best Classification F1-Score</h3>
+                  <p class="card-subtitle">Weighted F1-score across all 5 disaster domains</p>
+                </div>
+                <div class="card-actions">
+                  <span class="badge badge-success">Top Model</span>
+                </div>
+              </div>
+              <div class="card-body chart-body">
+                <canvas id="chartBestF1"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-row-2 mt-6">
+            <div class="card chart-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h3 class="card-title">Best Regression R² Score</h3>
+                  <p class="card-subtitle">Coefficient of determination for continuous hazard variables</p>
+                </div>
+                <div class="card-actions">
+                  <span class="badge badge-cyan">R² Explained Variance</span>
+                </div>
+              </div>
+              <div class="card-body chart-body">
+                <canvas id="chartBestR2"></canvas>
+              </div>
+            </div>
+
+            <div class="card chart-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h3 class="card-title">Classification Risk Distribution</h3>
+                  <p class="card-subtitle">Proportion of Low, Moderate, and High severity events in training data</p>
+                </div>
+                <div class="card-actions">
+                  <span class="badge badge-amber">Severity Profile</span>
+                </div>
+              </div>
+              <div class="card-body chart-body">
+                <canvas id="chartRiskProfile"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Inferences Stream -->
+          <div class="card mt-6">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3 class="card-title">Recent Real-Time Inferences</h3>
+                <p class="card-subtitle">Live log of model predictions generated during this session</p>
+              </div>
+              <button class="btn btn-sm btn-outline" id="clearHistoryBtn">Clear Log</button>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="data-table" id="dashboardActivityTable">
+                  <thead>
+                    <tr>
+                      <th>Timestamp</th>
+                      <th>Disaster Domain</th>
+                      <th>Class Output</th>
+                      <th>Risk Level</th>
+                      <th>Regression Metric</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashboardActivityBody">
+                    <tr>
+                      <td colspan="6" class="table-state-cell text-muted">No live predictions run yet. Select any disaster tab to test predictions.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 2: FLOOD PREDICTION -->
+        <!-- ============================================================== -->
+        <section id="view-flood" class="page-view">
+          <div class="prediction-page-header">
+            <div class="page-header-text">
+              <span class="category-pill bg-blue-subtle text-blue"><i data-lucide="waves"></i> Hydrological Hazard</span>
+              <h2 class="prediction-page-title">Flood Inundation & Severity Prediction</h2>
+              <p class="prediction-page-desc">
+                Assesses flood severity classification and estimates log-affected human population impacts based on geolocational parameters, socio-economic CPI indices, and spatial subregion hazard profiles.
+              </p>
+            </div>
+            <div class="header-prefill-actions">
+              <span class="action-label">Quick Scenario Fill:</span>
+              <button class="btn btn-sm btn-outline" onclick="window.FloodPredictor.fillScenario('low')">Minor Inundation</button>
+              <button class="btn btn-sm btn-outline" onclick="window.FloodPredictor.fillScenario('moderate')">Moderate River Overflow</button>
+              <button class="btn btn-sm btn-primary" onclick="window.FloodPredictor.fillScenario('severe')">Severe Catastrophic Flood</button>
+            </div>
+          </div>
+
+          <div class="prediction-grid">
+            <!-- Left Form Column -->
+            <div class="card form-card">
+              <div class="card-header">
+                <h3 class="card-title">Environmental & Geographic Inputs</h3>
+                <span class="badge badge-blue">37 Pipeline Features</span>
+              </div>
+              <div class="card-body">
+                <form id="floodForm" class="prediction-form" onsubmit="window.FloodPredictor.predict(event)">
+                  <!-- Model Selection Row -->
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="flood_clf_model">Classification Model</label>
+                      <select id="flood_clf_model" class="form-select">
+                        <option value="Random Forest" selected>Random Forest (F1: 0.651)</option>
+                        <option value="XGBoost">XGBoost Classifier (F1: 0.644)</option>
+                        <option value="Logistic Regression">Logistic Regression (F1: 0.619)</option>
+                        <option value="Decision Tree">Decision Tree (F1: 0.616)</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="flood_reg_model">Regression Model</label>
+                      <select id="flood_reg_model" class="form-select">
+                        <option value="XGBoost Regressor" selected>XGBoost Regressor (R²: 0.182)</option>
+                        <option value="Random Forest Regressor">Random Forest Regressor (R²: 0.169)</option>
+                        <option value="Linear Regression">Linear Regression (R²: 0.169)</option>
+                        <option value="Decision Tree Regressor">Decision Tree Regressor (R²: 0.093)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-section-divider">Geographic Location</div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="flood_lat">Latitude (°N/S) <span class="required">*</span></label>
+                      <input type="number" step="any" id="flood_lat" class="form-input" required value="10.178">
+                      <span class="form-hint">Valid: -90.0 to 90.0</span>
+                    </div>
+                    <div class="form-group">
+                      <label for="flood_lon">Longitude (°E/W) <span class="required">*</span></label>
+                      <input type="number" step="any" id="flood_lon" class="form-input" required value="-65.8495">
+                      <span class="form-hint">Valid: -180.0 to 180.0</span>
+                    </div>
+                  </div>
+
+                  <div class="form-section-divider">Temporal Date Parameters</div>
+                  <div class="form-row-3">
+                    <div class="form-group">
+                      <label for="flood_year">Event Year</label>
+                      <input type="number" id="flood_year" class="form-input" value="2024" min="1950" max="2050">
+                    </div>
+                    <div class="form-group">
+                      <label for="flood_month">Month (1-12)</label>
+                      <input type="number" id="flood_month" class="form-input" value="7" min="1" max="12">
+                    </div>
+                    <div class="form-group">
+                      <label for="flood_day">Day of Month</label>
+                      <input type="number" id="flood_day" class="form-input" value="15" min="1" max="31">
+                    </div>
+                  </div>
+
+                  <div class="form-section-divider">Regional Codes & Economic Indices</div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="flood_disaster_subtype">Disaster Subtype</label>
+                      <select id="flood_disaster_subtype" class="form-select">
+                        <option value="3" selected>Riverine / Regional Flood (Code: 3)</option>
+                        <option value="2">Flash Flood (Code: 2)</option>
+                        <option value="1">Coastal Flood / Surge (Code: 1)</option>
+                        <option value="0">General Hydrological Hazard (Code: 0)</option>
+                        <option value="4">Other Flooding Subtype (Code: 4)</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="flood_cpi">Consumer Price Index (CPI)</label>
+                      <input type="number" step="any" id="flood_cpi" class="form-input" value="64.26">
+                      <span class="form-hint">Socio-economic inflation adjustment</span>
+                    </div>
+                  </div>
+
+                  <div class="form-row-3">
+                    <div class="form-group">
+                      <label for="flood_country_code">Country Code</label>
+                      <input type="number" id="flood_country_code" class="form-input" value="37">
+                    </div>
+                    <div class="form-group">
+                      <label for="flood_region_code">Region Code</label>
+                      <input type="number" id="flood_region_code" class="form-input" value="5">
+                    </div>
+                    <div class="form-group">
+                      <label for="flood_subregion_code">Subregion Code</label>
+                      <input type="number" id="flood_subregion_code" class="form-input" value="246">
+                    </div>
+                  </div>
+
+                  <div class="form-actions mt-6">
+                    <button type="submit" class="btn btn-primary btn-lg flex-1" id="floodSubmitBtn">
+                      <i data-lucide="play" class="btn-icon"></i> Generate Flood Prediction
+                    </button>
+                    <button type="button" class="btn btn-outline" onclick="window.FloodPredictor.reset()">
+                      <i data-lucide="rotate-ccw"></i> Reset
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Right Results Column -->
+            <div class="prediction-results-col" id="floodResultsCol">
+              <div class="card result-card placeholder-state" id="floodPlaceholder">
+                <div class="placeholder-content">
+                  <div class="placeholder-icon-circle bg-blue-subtle text-blue">
+                    <i data-lucide="waves"></i>
+                  </div>
+                  <h3>Ready for Prediction</h3>
+                  <p>Configure input parameters on the left or select a quick scenario to generate flood risk classifications and continuous impact forecasts.</p>
+                </div>
+              </div>
+
+              <div class="result-active-box hidden" id="floodActiveResult">
+                <!-- Result Card Main -->
+                <div class="card result-card">
+                  <div class="card-header border-b">
+                    <div class="badge-status-wrap">
+                      <span class="result-pill" id="floodRiskBadge">High Severity</span>
+                      <span class="text-sm text-muted" id="floodInferenceTime">Inference: 1.2ms</span>
+                    </div>
+                    <button class="btn btn-sm btn-outline" onclick="window.App.exportPredictionReport('flood')">
+                      <i data-lucide="download"></i> Export JSON
+                    </button>
+                  </div>
+                  <div class="card-body">
+                    <!-- Classification Overview -->
+                    <div class="prediction-main-stat">
+                      <span class="stat-caption">Classification Output</span>
+                      <h2 class="stat-main-title text-blue" id="floodClassTitle">High / Critical Flood Emergency</h2>
+                      <p class="stat-desc" id="floodClassDesc">Severe catastrophic inundation; widespread displacement and emergency mobilization.</p>
+                    </div>
+
+                    <!-- Risk Gauge & Score -->
+                    <div class="risk-gauge-container mt-4">
+                      <div class="gauge-label-row">
+                        <span class="gauge-name">Composite Risk Score</span>
+                        <span class="gauge-val" id="floodRiskScore">85 / 100</span>
+                      </div>
+                      <div class="progress-bar-track">
+                        <div class="progress-bar-fill bg-danger" id="floodRiskBar" style="width: 85%;"></div>
+                      </div>
+                    </div>
+
+                    <!-- Regression Continuous Metrics -->
+                    <div class="regression-metric-box mt-6">
+                      <div class="reg-stat-item">
+                        <span class="reg-label">Estimated Affected Population</span>
+                        <h3 class="reg-value text-red" id="floodEstAffected">14,250 People</h3>
+                        <span class="reg-subtext">Exponential transform of continuous log output</span>
+                      </div>
+                      <div class="reg-stat-item">
+                        <span class="reg-label">Model Raw Target [Log(1+N)]</span>
+                        <h3 class="reg-value text-muted" id="floodRawLog">9.564</h3>
+                        <span class="reg-subtext">Linear/XGB continuous prediction</span>
+                      </div>
+                    </div>
+
+                    <!-- Probability Distribution -->
+                    <div class="probability-section mt-6">
+                      <h4 class="sub-heading-sm">Class Probability Distribution</h4>
+                      <div class="prob-list" id="floodProbList">
+                        <!-- Populated via JS -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Environmental Factors Radar Chart -->
+                <div class="card mt-6">
+                  <div class="card-header">
+                    <h3 class="card-title">Normalized Feature Comparison</h3>
+                    <span class="badge badge-neutral">Input vs Corpus Median</span>
+                  </div>
+                  <div class="card-body chart-body-compact">
+                    <canvas id="floodFeatureChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 3: EARTHQUAKE ANALYSIS -->
+        <!-- ============================================================== -->
+        <section id="view-earthquake" class="page-view">
+          <div class="prediction-page-header">
+            <div class="page-header-text">
+              <span class="category-pill bg-purple-subtle text-purple"><i data-lucide="activity"></i> Seismic Telemetry</span>
+              <h2 class="prediction-page-title">Earthquake Severity & Magnitude Analysis</h2>
+              <p class="prediction-page-desc">
+                Examines seismic station telemetry, focal depth, azimuthal gap, and RMS residual parameters to categorize tremor severity and estimate Richter scale magnitude.
+              </p>
+            </div>
+            <div class="header-prefill-actions">
+              <span class="action-label">Quick Scenario Fill:</span>
+              <button class="btn btn-sm btn-outline" onclick="window.EarthquakePredictor.fillScenario('minor')">Minor Tremor (&lt; 4.5 M)</button>
+              <button class="btn btn-sm btn-outline" onclick="window.EarthquakePredictor.fillScenario('moderate')">Moderate Quake (5.0 M)</button>
+              <button class="btn btn-sm btn-primary" onclick="window.EarthquakePredictor.fillScenario('major')">Major Seismic Event (&gt;= 5.5 M)</button>
+            </div>
+          </div>
+
+          <!-- Scientific Notice Banner -->
+          <div class="alert-banner mb-6">
+            <i data-lucide="info" class="banner-icon"></i>
+            <div class="banner-text">
+              <strong>Scientific & Methodological Protocol:</strong>
+              This module assesses event magnitude and severity characteristics based on historical seismic sensor telemetry, station density, and wave arrival residuals. It evaluates hazard scale and does not claim to predict the exact date, time, or geographic epicenter of future earthquakes.
+            </div>
+          </div>
+
+          <div class="prediction-grid">
+            <!-- Left Form Column -->
+            <div class="card form-card">
+              <div class="card-header">
+                <h3 class="card-title">Seismic Sensor & Station Parameters</h3>
+                <span class="badge badge-purple">22 Features</span>
+              </div>
+              <div class="card-body">
+                <form id="earthquakeForm" class="prediction-form" onsubmit="window.EarthquakePredictor.predict(event)">
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="eq_clf_model">Classification Model</label>
+                      <select id="eq_clf_model" class="form-select">
+                        <option value="Random Forest" selected>Random Forest (F1: 0.818)</option>
+                        <option value="XGBoost">XGBoost Classifier (F1: 0.802)</option>
+                        <option value="Logistic Regression">Logistic Regression (F1: 0.781)</option>
+                        <option value="Decision Tree">Decision Tree (F1: 0.746)</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="eq_reg_model">Regression Model</label>
+                      <select id="eq_reg_model" class="form-select">
+                        <option value="Random Forest Regressor" selected>Random Forest Regressor (R²: 0.536, MAE: 0.199)</option>
+                        <option value="XGBoost Regressor">XGBoost Regressor (R²: 0.531, MAE: 0.199)</option>
+                        <option value="Decision Tree Regressor">Decision Tree Regressor (R²: 0.313)</option>
+                        <option value="Linear Regression">Linear Regression (R²: 0.282)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-section-divider">Geographic & Depth Coordinates</div>
+                  <div class="form-row-3">
+                    <div class="form-group">
+                      <label for="eq_lat">Latitude (°)</label>
+                      <input type="number" step="any" id="eq_lat" class="form-input" value="36.194">
+                    </div>
+                    <div class="form-group">
+                      <label for="eq_lon">Longitude (°)</label>
+                      <input type="number" step="any" id="eq_lon" class="form-input" value="71.022">
+                    </div>
+                    <div class="form-group">
+                      <label for="eq_depth">Focal Depth (km)</label>
+                      <input type="number" step="any" id="eq_depth" class="form-input" value="76.7">
+                      <span class="form-hint">Hypocenter depth</span>
+                    </div>
+                  </div>
+
+                  <div class="form-section-divider">Network & Station Telemetry</div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="eq_nst">Reporting Stations (nst)</label>
+                      <input type="number" id="eq_nst" class="form-input" value="24">
+                      <span class="form-hint">Total seismic recording stations</span>
+                    </div>
+                    <div class="form-group">
+                      <label for="eq_gap">Azimuthal Gap (gap °)</label>
+                      <input type="number" step="any" id="eq_gap" class="form-input" value="98.8">
+                      <span class="form-hint">Degrees between stations (&lt;180 ideal)</span>
+                    </div>
+                  </div>
+
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="eq_rms">Root Mean Square (rms s)</label>
+                      <input type="number" step="any" id="eq_rms" class="form-input" value="0.94">
+                      <span class="form-hint">Travel-time residual (seconds)</span>
+                    </div>
+                    <div class="form-group">
+                      <label for="eq_depthError">Depth Uncertainty (km)</label>
+                      <input type="number" step="any" id="eq_depthError" class="form-input" value="7.6">
+                      <span class="form-hint">Standard depth error margin</span>
+                    </div>
+                  </div>
+
+                  <div class="form-section-divider">Temporal Variables</div>
+                  <div class="form-row-3">
+                    <div class="form-group">
+                      <label for="eq_year">Year</label>
+                      <input type="number" id="eq_year" class="form-input" value="2023">
+                    </div>
+                    <div class="form-group">
+                      <label for="eq_month">Month</label>
+                      <input type="number" id="eq_month" class="form-input" value="7" min="1" max="12">
+                    </div>
+                    <div class="form-group">
+                      <label for="eq_hour">Hour (0-23)</label>
+                      <input type="number" id="eq_hour" class="form-input" value="12" min="0" max="23">
+                    </div>
+                  </div>
+
+                  <div class="form-actions mt-6">
+                    <button type="submit" class="btn btn-primary btn-lg flex-1" id="eqSubmitBtn">
+                      <i data-lucide="play" class="btn-icon"></i> Analyze Earthquake Event
+                    </button>
+                    <button type="button" class="btn btn-outline" onclick="window.EarthquakePredictor.reset()">
+                      <i data-lucide="rotate-ccw"></i> Reset
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Right Results Column -->
+            <div class="prediction-results-col" id="eqResultsCol">
+              <div class="card result-card placeholder-state" id="eqPlaceholder">
+                <div class="placeholder-content">
+                  <div class="placeholder-icon-circle bg-purple-subtle text-purple">
+                    <i data-lucide="activity"></i>
+                  </div>
+                  <h3>Ready for Seismic Evaluation</h3>
+                  <p>Input station telemetry or pick a scenario to compute estimated Richter magnitude and severity classification.</p>
+                </div>
+              </div>
+
+              <div class="result-active-box hidden" id="eqActiveResult">
+                <div class="card result-card">
+                  <div class="card-header border-b">
+                    <div class="badge-status-wrap">
+                      <span class="result-pill" id="eqRiskBadge">Moderate</span>
+                      <span class="text-sm text-muted" id="eqInferenceTime">Inference: 1.1ms</span>
+                    </div>
+                    <button class="btn btn-sm btn-outline" onclick="window.App.exportPredictionReport('earthquakes')">
+                      <i data-lucide="download"></i> Export JSON
+                    </button>
+                  </div>
+                  <div class="card-body">
+                    <div class="prediction-main-stat">
+                      <span class="stat-caption">Tremor Classification</span>
+                      <h2 class="stat-main-title text-purple" id="eqClassTitle">Moderate Tremor (4.5 - 5.5)</h2>
+                      <p class="stat-desc" id="eqClassDesc">Moderate ground motion felt widely; potential minor structural damage.</p>
+                    </div>
+
+                    <!-- Magnitude Richter Gauge -->
+                    <div class="regression-metric-box mt-6">
+                      <div class="reg-stat-item">
+                        <span class="reg-label">Predicted Richter Magnitude</span>
+                        <h3 class="reg-value text-purple" id="eqPredictedMag">M 5.12</h3>
+                        <span class="reg-subtext">Model-estimated earthquake magnitude</span>
+                      </div>
+                      <div class="reg-stat-item">
+                        <span class="reg-label">Energy Equivalent</span>
+                        <h3 class="reg-value text-muted" id="eqEnergyEquiv">~32 Terajoules</h3>
+                        <span class="reg-subtext">Estimated seismic wave release</span>
+                      </div>
+                    </div>
+
+                    <div class="risk-gauge-container mt-6">
+                      <div class="gauge-label-row">
+                        <span class="gauge-name">Severity Scale Gauge</span>
+                        <span class="gauge-val" id="eqGaugeVal">Level 2 of 3</span>
+                      </div>
+                      <div class="progress-bar-track">
+                        <div class="progress-bar-fill bg-amber" id="eqProgressBar" style="width: 60%;"></div>
+                      </div>
+                    </div>
+
+                    <div class="probability-section mt-6">
+                      <h4 class="sub-heading-sm">Classification Probabilities</h4>
+                      <div class="prob-list" id="eqProbList"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card mt-6">
+                  <div class="card-header">
+                    <h3 class="card-title">Seismic Telemetry Radar</h3>
+                    <span class="badge badge-neutral">Telemetry vs Baseline</span>
+                  </div>
+                  <div class="card-body chart-body-compact">
+                    <canvas id="eqFeatureChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 4: LANDSLIDE HAZARD -->
+        <!-- ============================================================== -->
+        <section id="view-landslide" class="page-view">
+          <div class="prediction-page-header">
+            <div class="page-header-text">
+              <span class="category-pill bg-amber-subtle text-amber"><i data-lucide="mountain"></i> Geomorphological Hazard</span>
+              <h2 class="prediction-page-title">Landslide Hazard & Scale Prediction</h2>
+              <p class="prediction-page-desc">
+                Evaluates landslide displacement scale (Small, Medium, Large) and distance proximity metrics using terrain trigger factors, setting classification, and population exposure data.
+              </p>
+            </div>
+            <div class="header-prefill-actions">
+              <span class="action-label">Quick Scenario Fill:</span>
+              <button class="btn btn-sm btn-outline" onclick="window.LandslidePredictor.fillScenario('small')">Small Localized Slide</button>
+              <button class="btn btn-sm btn-outline" onclick="window.LandslidePredictor.fillScenario('medium')">Medium Slope Failure</button>
+              <button class="btn btn-sm btn-primary" onclick="window.LandslidePredictor.fillScenario('large')">Major Mass Wasting</button>
+            </div>
+          </div>
+
+          <div class="prediction-grid">
+            <div class="card form-card">
+              <div class="card-header">
+                <h3 class="card-title">Geomorphological & Environmental Inputs</h3>
+                <span class="badge badge-amber">64 Pipeline Features</span>
+              </div>
+              <div class="card-body">
+                <form id="landslideForm" class="prediction-form" onsubmit="window.LandslidePredictor.predict(event)">
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="ls_clf_model">Classification Model</label>
+                      <select id="ls_clf_model" class="form-select">
+                        <option value="Logistic Regression" selected>Logistic Regression (F1: 0.574)</option>
+                        <option value="Random Forest">Random Forest (F1: 0.520)</option>
+                        <option value="XGBoost">XGBoost Classifier (F1: 0.498)</option>
+                        <option value="Decision Tree">Decision Tree (F1: 0.429)</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="ls_reg_model">Regression Model</label>
+                      <select id="ls_reg_model" class="form-select">
+                        <option value="Random Forest Regressor" selected>Random Forest Regressor (R²: 0.031)</option>
+                        <option value="XGBoost Regressor">XGBoost Regressor (R²: -0.175)</option>
+                        <option value="Linear Regression">Linear Regression</option>
+                        <option value="Decision Tree Regressor">Decision Tree Regressor</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-section-divider">Coordinates</div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="ls_lat">Latitude (°)</label>
+                      <input type="number" step="any" id="ls_lat" class="form-input" value="28.005">
+                    </div>
+                    <div class="form-group">
+                      <label for="ls_lon">Longitude (°)</label>
+                      <input type="number" step="any" id="ls_lon" class="form-input" value="70.208">
+                    </div>
+                  </div>
+
+                  <div class="form-section-divider">Categorical Environmental Settings</div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="ls_category">Landslide Movement Type</label>
+                      <select id="ls_category" class="form-select">
+                        <option value="3" selected>Landslide (General rotational/translational)</option>
+                        <option value="4">Mudslide / Rapid flow</option>
+                        <option value="2">Debris Flow</option>
+                        <option value="6">Rock Fall</option>
+                        <option value="1">Complex Movement</option>
+                        <option value="0">Other Hazard</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="ls_trigger">Dominant Trigger Mechanism</label>
+                      <select id="ls_trigger" class="form-select">
+                        <option value="3" selected>Downpour / Intense Cloudburst</option>
+                        <option value="2">Continuous Prolonged Rain</option>
+                        <option value="7">Monsoon Precipitation</option>
+                        <option value="4">Earthquake Induced Shaking</option>
+                        <option value="10">Tropical Cyclone</option>
+                        <option value="1">Construction / Cut Slope</option>
+                        <option value="11">Unknown Trigger</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="ls_setting">Topographical Setting</label>
+                      <select id="ls_setting" class="form-select">
+                        <option value="3" selected>Above Roadway Cut</option>
+                        <option value="4">Below Roadway</option>
+                        <option value="7">Natural Undisturbed Slope</option>
+                        <option value="5">Deforested Slope</option>
+                        <option value="10">Urban / Developed Slope</option>
+                        <option value="2">Above River Bank</option>
+                        <option value="9">General Setting</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="ls_country">Country Region</label>
+                      <select id="ls_country" class="form-select">
+                        <option value="26">United States</option>
+                        <option value="8">India</option>
+                        <option value="18">Pakistan</option>
+                        <option value="4">China</option>
+                        <option value="15">Nepal</option>
+                        <option value="20">Philippines</option>
+                        <option value="17" selected>Other / International</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-section-divider">Exposure & Accuracy</div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="ls_log_pop">Log Administrative Population</label>
+                      <input type="number" step="any" id="ls_log_pop" class="form-input" value="9.07">
+                      <span class="form-hint">Natural log of local division population</span>
+                    </div>
+                    <div class="form-group">
+                      <label for="ls_accuracy">Spatial Location Accuracy</label>
+                      <select id="ls_accuracy" class="form-select">
+                        <option value="6">Exact Coordinates</option>
+                        <option value="1">Within 1 km</option>
+                        <option value="4">Within 5 km</option>
+                        <option value="0">Within 10 km</option>
+                        <option value="3" selected>Within 50 km</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-actions mt-6">
+                    <button type="submit" class="btn btn-primary btn-lg flex-1" id="lsSubmitBtn">
+                      <i data-lucide="play" class="btn-icon"></i> Predict Landslide Scale
+                    </button>
+                    <button type="button" class="btn btn-outline" onclick="window.LandslidePredictor.reset()">
+                      <i data-lucide="rotate-ccw"></i> Reset
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="prediction-results-col" id="lsResultsCol">
+              <div class="card result-card placeholder-state" id="lsPlaceholder">
+                <div class="placeholder-content">
+                  <div class="placeholder-icon-circle bg-amber-subtle text-amber">
+                    <i data-lucide="mountain"></i>
+                  </div>
+                  <h3>Awaiting Geomorphic Data</h3>
+                  <p>Choose triggering mechanisms and topography to evaluate potential slope displacement hazard magnitude.</p>
+                </div>
+              </div>
+
+              <div class="result-active-box hidden" id="lsActiveResult">
+                <div class="card result-card">
+                  <div class="card-header border-b">
+                    <div class="badge-status-wrap">
+                      <span class="result-pill" id="lsRiskBadge">Medium</span>
+                      <span class="text-sm text-muted" id="lsInferenceTime">Inference: 1.0ms</span>
+                    </div>
+                    <button class="btn btn-sm btn-outline" onclick="window.App.exportPredictionReport('landslide')">
+                      <i data-lucide="download"></i> Export JSON
+                    </button>
+                  </div>
+                  <div class="card-body">
+                    <div class="prediction-main-stat">
+                      <span class="stat-caption">Landslide Scale Classification</span>
+                      <h2 class="stat-main-title text-amber" id="lsClassTitle">Medium Scale Failure</h2>
+                      <p class="stat-desc" id="lsClassDesc">Substantial debris displacement; road blockage and localized infrastructure hazard.</p>
+                    </div>
+
+                    <div class="regression-metric-box mt-6">
+                      <div class="reg-stat-item">
+                        <span class="reg-label">Estimated Hazard Proximity</span>
+                        <h3 class="reg-value text-amber" id="lsEstDist">5.08 km</h3>
+                        <span class="reg-subtext">Estimated proximity impact zone</span>
+                      </div>
+                      <div class="reg-stat-item">
+                        <span class="reg-label">Log Distance Metric</span>
+                        <h3 class="reg-value text-muted" id="lsRawLogDist">1.805</h3>
+                        <span class="reg-subtext">Physical regression index</span>
+                      </div>
+                    </div>
+
+                    <div class="risk-gauge-container mt-6">
+                      <div class="gauge-label-row">
+                        <span class="gauge-name">Hazard Severity Meter</span>
+                        <span class="gauge-val" id="lsGaugeVal">55 / 100</span>
+                      </div>
+                      <div class="progress-bar-track">
+                        <div class="progress-bar-fill bg-amber" id="lsProgressBar" style="width: 55%;"></div>
+                      </div>
+                    </div>
+
+                    <div class="probability-section mt-6">
+                      <h4 class="sub-heading-sm">Predicted Class Probabilities</h4>
+                      <div class="prob-list" id="lsProbList"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card mt-6">
+                  <div class="card-header">
+                    <h3 class="card-title">Environmental Parameter Radar</h3>
+                    <span class="badge badge-neutral">Input vs Corpus Median</span>
+                  </div>
+                  <div class="card-body chart-body-compact">
+                    <canvas id="lsFeatureChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 5: DROUGHT SEVERITY -->
+        <!-- ============================================================== -->
+        <section id="view-drought" class="page-view">
+          <div class="prediction-page-header">
+            <div class="page-header-text">
+              <span class="category-pill bg-emerald-subtle text-emerald"><i data-lucide="sun-medium"></i> Climatic Aridity</span>
+              <h2 class="prediction-page-title">Multi-Scalar Drought Severity Prediction</h2>
+              <p class="prediction-page-desc">
+                Implements official 4-class drought severity tracking (Normal, Mild/Moderate, Severe, Extreme) and continuous SPEI-3 regression based on standardized precipitation-evapotranspiration indices.
+              </p>
+            </div>
+            <div class="header-prefill-actions">
+              <span class="action-label">Quick Scenario Fill:</span>
+              <button class="btn btn-sm btn-outline" onclick="window.DroughtPredictor.fillScenario('normal')">Normal / Adequate Moisture</button>
+              <button class="btn btn-sm btn-outline" onclick="window.DroughtPredictor.fillScenario('mild')">Mild Agricultural Dryness</button>
+              <button class="btn btn-sm btn-outline" onclick="window.DroughtPredictor.fillScenario('severe')">Severe Deficit</button>
+              <button class="btn btn-sm btn-primary" onclick="window.DroughtPredictor.fillScenario('extreme')">Extreme Drought Emergency</button>
+            </div>
+          </div>
+
+          <div class="prediction-grid">
+            <div class="card form-card">
+              <div class="card-header">
+                <h3 class="card-title">Hydro-Climatic Multi-Scale Indices</h3>
+                <span class="badge badge-emerald">24 Pipeline Features</span>
+              </div>
+              <div class="card-body">
+                <form id="droughtForm" class="prediction-form" onsubmit="window.DroughtPredictor.predict(event)">
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="dr_clf_model">Classification Model</label>
+                      <select id="dr_clf_model" class="form-select">
+                        <option value="XGBoost" selected>XGBoost (F1: 0.831, Acc: 83.78%)</option>
+                        <option value="Random Forest">Random Forest (F1: 0.830, Acc: 83.81%)</option>
+                        <option value="Decision Tree">Decision Tree (F1: 0.786)</option>
+                        <option value="Logistic Regression">Logistic Regression (F1: 0.780)</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="dr_reg_model">Regression Model</label>
+                      <select id="dr_reg_model" class="form-select">
+                        <option value="Random Forest Regressor" selected>Random Forest (R²: 0.829, MAE: 0.292)</option>
+                        <option value="XGBoost Regressor">XGBoost Regressor (R²: 0.827, MAE: 0.305)</option>
+                        <option value="Decision Tree Regressor">Decision Tree Regressor (R²: 0.767)</option>
+                        <option value="Linear Regression">Linear Regression (R²: 0.744)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-section-divider">Location & Date</div>
+                  <div class="form-row-3">
+                    <div class="form-group">
+                      <label for="dr_lat">Latitude (°)</label>
+                      <input type="number" step="any" id="dr_lat" class="form-input" value="30.625">
+                    </div>
+                    <div class="form-group">
+                      <label for="dr_lon">Longitude (°)</label>
+                      <input type="number" step="any" id="dr_lon" class="form-input" value="69.625">
+                    </div>
+                    <div class="form-group">
+                      <label for="dr_month">Month (1-12)</label>
+                      <input type="number" id="dr_month" class="form-input" value="7" min="1" max="12">
+                    </div>
+                  </div>
+
+                  <div class="form-section-divider">SPEI Multi-Scalar Telemetry (1, 6, 12 Month)</div>
+                  <div class="form-row-3">
+                    <div class="form-group">
+                      <label for="dr_spei1">SPEI-1 Month</label>
+                      <input type="number" step="any" id="dr_spei1" class="form-input" value="-0.076">
+                      <span class="form-hint">Short-term dryness</span>
+                    </div>
+                    <div class="form-group">
+                      <label for="dr_spei6">SPEI-6 Month</label>
+                      <input type="number" step="any" id="dr_spei6" class="form-input" value="0.007">
+                      <span class="form-hint">Medium agricultural index</span>
+                    </div>
+                    <div class="form-group">
+                      <label for="dr_spei12">SPEI-12 Month</label>
+                      <input type="number" step="any" id="dr_spei12" class="form-input" value="0.029">
+                      <span class="form-hint">Hydrological 1-year window</span>
+                    </div>
+                  </div>
+
+                  <div class="form-section-divider">SPI Precipitation Indices (1, 3, 6, 12 Month)</div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="dr_spi1">SPI-1 Month</label>
+                      <input type="number" step="any" id="dr_spi1" class="form-input" value="0.043">
+                    </div>
+                    <div class="form-group">
+                      <label for="dr_spi3">SPI-3 Month</label>
+                      <input type="number" step="any" id="dr_spi3" class="form-input" value="0.148">
+                    </div>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="dr_spi6">SPI-6 Month</label>
+                      <input type="number" step="any" id="dr_spi6" class="form-input" value="0.173">
+                    </div>
+                    <div class="form-group">
+                      <label for="dr_spi12">SPI-12 Month</label>
+                      <input type="number" step="any" id="dr_spi12" class="form-input" value="0.106">
+                    </div>
+                  </div>
+
+                  <div class="form-actions mt-6">
+                    <button type="submit" class="btn btn-primary btn-lg flex-1" id="drSubmitBtn">
+                      <i data-lucide="play" class="btn-icon"></i> Evaluate Drought Risk
+                    </button>
+                    <button type="button" class="btn btn-outline" onclick="window.DroughtPredictor.reset()">
+                      <i data-lucide="rotate-ccw"></i> Reset
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="prediction-results-col" id="drResultsCol">
+              <div class="card result-card placeholder-state" id="drPlaceholder">
+                <div class="placeholder-content">
+                  <div class="placeholder-icon-circle bg-emerald-subtle text-emerald">
+                    <i data-lucide="sun-medium"></i>
+                  </div>
+                  <h3>Ready for SPEI-3 Assessment</h3>
+                  <p>Specify multi-scalar SPEI/SPI atmospheric water balance variables to predict drought class and continuous index values.</p>
+                </div>
+              </div>
+
+              <div class="result-active-box hidden" id="drActiveResult">
+                <div class="card result-card">
+                  <div class="card-header border-b">
+                    <div class="badge-status-wrap">
+                      <span class="result-pill" id="drRiskBadge">Normal</span>
+                      <span class="text-sm text-muted" id="drInferenceTime">Inference: 1.3ms</span>
+                    </div>
+                    <button class="btn btn-sm btn-outline" onclick="window.App.exportPredictionReport('drought')">
+                      <i data-lucide="download"></i> Export JSON
+                    </button>
+                  </div>
+                  <div class="card-body">
+                    <div class="prediction-main-stat">
+                      <span class="stat-caption">Drought Severity Classification (4-Class Schema)</span>
+                      <h2 class="stat-main-title text-emerald" id="drClassTitle">Normal / Wet Conditions</h2>
+                      <p class="stat-desc" id="drClassDesc">Adequate soil moisture and normal precipitation anomalies.</p>
+                    </div>
+
+                    <div class="regression-metric-box mt-6">
+                      <div class="reg-stat-item">
+                        <span class="reg-label">Predicted Target: Continuous SPEI-3</span>
+                        <h3 class="reg-value text-emerald" id="drPredictedSpei">+0.04</h3>
+                        <span class="reg-subtext">Standardized Water Balance Index</span>
+                      </div>
+                      <div class="reg-stat-item">
+                        <span class="reg-label">Climatic Zone Anomaly</span>
+                        <h3 class="reg-value text-muted" id="drMoistureStatus">Near Neutral</h3>
+                        <span class="reg-subtext">Relative to 30-year baseline</span>
+                      </div>
+                    </div>
+
+                    <div class="risk-gauge-container mt-6">
+                      <div class="gauge-label-row">
+                        <span class="gauge-name">Drought Severity Gauge (0-100)</span>
+                        <span class="gauge-val" id="drGaugeVal">12 / 100</span>
+                      </div>
+                      <div class="progress-bar-track">
+                        <div class="progress-bar-fill bg-success" id="drProgressBar" style="width: 12%;"></div>
+                      </div>
+                    </div>
+
+                    <div class="probability-section mt-6">
+                      <h4 class="sub-heading-sm">4-Class Probability Spectrum</h4>
+                      <div class="prob-list" id="drProbList"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card mt-6">
+                  <div class="card-header">
+                    <h3 class="card-title">SPEI / SPI Moisture Spectrum</h3>
+                    <span class="badge badge-neutral">Input Profile</span>
+                  </div>
+                  <div class="card-body chart-body-compact">
+                    <canvas id="drFeatureChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 6: HEATWAVE FORECAST -->
+        <!-- ============================================================== -->
+        <section id="view-heatwave" class="page-view">
+          <div class="prediction-page-header">
+            <div class="page-header-text">
+              <span class="category-pill bg-rose-subtle text-rose"><i data-lucide="flame"></i> Extreme Thermal Event</span>
+              <h2 class="prediction-page-title">Extreme Heatwave & Temperature Forecast</h2>
+              <p class="prediction-page-desc">
+                Predicts heatwave threshold alerts (TMAX &gt;= 40°C) and continuous peak maximum daily temperatures using station lag trajectories, rolling 7-day climatic averages, and antecedent precipitation.
+              </p>
+            </div>
+            <div class="header-prefill-actions">
+              <span class="action-label">Quick Scenario Fill:</span>
+              <button class="btn btn-sm btn-outline" onclick="window.HeatwavePredictor.fillScenario('normal')">Normal Summer (30°C)</button>
+              <button class="btn btn-sm btn-outline" onclick="window.HeatwavePredictor.fillScenario('elevated')">Elevated Warmth (37°C)</button>
+              <button class="btn btn-sm btn-primary" onclick="window.HeatwavePredictor.fillScenario('heatwave')">Severe Heatwave Alert (43°C)</button>
+            </div>
+          </div>
+
+          <div class="prediction-grid">
+            <div class="card form-card">
+              <div class="card-header">
+                <h3 class="card-title">Thermal Trajectory & Meteorological Inputs</h3>
+                <span class="badge badge-rose">18 Pipeline Features</span>
+              </div>
+              <div class="card-body">
+                <form id="heatwaveForm" class="prediction-form" onsubmit="window.HeatwavePredictor.predict(event)">
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="hw_clf_model">Classification Model</label>
+                      <select id="hw_clf_model" class="form-select">
+                        <option value="Random Forest" selected>Random Forest (Acc: 92.03%, F1: 0.907)</option>
+                        <option value="XGBoost">XGBoost (Acc: 92.02%, F1: 0.906)</option>
+                        <option value="Logistic Regression">Logistic Regression (Acc: 90.67%)</option>
+                        <option value="Decision Tree">Decision Tree (Acc: 90.63%)</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="hw_reg_model">Regression Model</label>
+                      <select id="hw_reg_model" class="form-select">
+                        <option value="XGBoost Regressor" selected>XGBoost Regressor (R²: 0.746, MAE: 1.424°C)</option>
+                        <option value="Random Forest Regressor">Random Forest Regressor (R²: 0.746, MAE: 1.432°C)</option>
+                        <option value="Linear Regression">Linear Regression (R²: 0.706)</option>
+                        <option value="Decision Tree Regressor">Decision Tree Regressor (R²: 0.664)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-section-divider">Location & Elevation</div>
+                  <div class="form-row-3">
+                    <div class="form-group">
+                      <label for="hw_lat">Latitude (°)</label>
+                      <input type="number" step="any" id="hw_lat" class="form-input" value="30.251">
+                    </div>
+                    <div class="form-group">
+                      <label for="hw_lon">Longitude (°)</label>
+                      <input type="number" step="any" id="hw_lon" class="form-input" value="71.419">
+                    </div>
+                    <div class="form-group">
+                      <label for="hw_elevation">Elevation (meters)</label>
+                      <input type="number" step="any" id="hw_elevation" class="form-input" value="353.0">
+                    </div>
+                  </div>
+
+                  <div class="form-section-divider">Preceding Temperature Lags (°C)</div>
+                  <div class="form-row-3">
+                    <div class="form-group">
+                      <label for="hw_tmax_lag1">TMAX Lag 1 Day (°C)</label>
+                      <input type="number" step="any" id="hw_tmax_lag1" class="form-input" value="31.0">
+                      <span class="form-hint">Yesterday's max temp</span>
+                    </div>
+                    <div class="form-group">
+                      <label for="hw_tmax_lag2">TMAX Lag 2 Days (°C)</label>
+                      <input type="number" step="any" id="hw_tmax_lag2" class="form-input" value="31.0">
+                      <span class="form-hint">Day before yesterday</span>
+                    </div>
+                    <div class="form-group">
+                      <label for="hw_tmax_roll7">TMAX 7-Day Mean (°C)</label>
+                      <input type="number" step="any" id="hw_tmax_roll7" class="form-input" value="31.03">
+                      <span class="form-hint">Rolling weekly average</span>
+                    </div>
+                  </div>
+
+                  <div class="form-section-divider">Minimum Temp & Rainfall</div>
+                  <div class="form-row-3">
+                    <div class="form-group">
+                      <label for="hw_tmin_lag1">TMIN Lag 1 Day (°C)</label>
+                      <input type="number" step="any" id="hw_tmin_lag1" class="form-input" value="15.0">
+                      <span class="form-hint">Nighttime minimum</span>
+                    </div>
+                    <div class="form-group">
+                      <label for="hw_prcp_lag1">Precipitation Lag 1 (mm)</label>
+                      <input type="number" step="any" id="hw_prcp_lag1" class="form-input" value="0.0">
+                    </div>
+                    <div class="form-group">
+                      <label for="hw_prcp_roll7">Precipitation 7-Day Sum (mm)</label>
+                      <input type="number" step="any" id="hw_prcp_roll7" class="form-input" value="0.0">
+                    </div>
+                  </div>
+
+                  <div class="form-actions mt-6">
+                    <button type="submit" class="btn btn-primary btn-lg flex-1" id="hwSubmitBtn">
+                      <i data-lucide="play" class="btn-icon"></i> Forecast Thermal Status
+                    </button>
+                    <button type="button" class="btn btn-outline" onclick="window.HeatwavePredictor.reset()">
+                      <i data-lucide="rotate-ccw"></i> Reset
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="prediction-results-col" id="hwResultsCol">
+              <div class="card result-card placeholder-state" id="hwPlaceholder">
+                <div class="placeholder-content">
+                  <div class="placeholder-icon-circle bg-rose-subtle text-rose">
+                    <i data-lucide="flame"></i>
+                  </div>
+                  <h3>Ready for Thermal Prediction</h3>
+                  <p>Specify antecedent temperature lags and weather parameters to forecast maximum daily temperature and heatwave alert probability.</p>
+                </div>
+              </div>
+
+              <div class="result-active-box hidden" id="hwActiveResult">
+                <div class="card result-card">
+                  <div class="card-header border-b">
+                    <div class="badge-status-wrap">
+                      <span class="result-pill" id="hwRiskBadge">Normal</span>
+                      <span class="text-sm text-muted" id="hwInferenceTime">Inference: 1.1ms</span>
+                    </div>
+                    <button class="btn btn-sm btn-outline" onclick="window.App.exportPredictionReport('heatwave')">
+                      <i data-lucide="download"></i> Export JSON
+                    </button>
+                  </div>
+                  <div class="card-body">
+                    <div class="prediction-main-stat">
+                      <span class="stat-caption">Thermal Classification</span>
+                      <h2 class="stat-main-title text-rose" id="hwClassTitle">Normal Thermal State</h2>
+                      <p class="stat-desc" id="hwClassDesc">Temperatures within acceptable seasonal limits; no emergency alerts.</p>
+                    </div>
+
+                    <div class="regression-metric-box mt-6">
+                      <div class="reg-stat-item">
+                        <span class="reg-label">Forecast Peak TMAX (°C)</span>
+                        <h3 class="reg-value text-rose" id="hwPredictedTmax">32.4 °C</h3>
+                        <span class="reg-subtext">Peak daytime surface temperature</span>
+                      </div>
+                      <div class="reg-stat-item">
+                        <span class="reg-label">Fahrenheit Equivalent</span>
+                        <h3 class="reg-value text-muted" id="hwPredictedFahr">90.4 °F</h3>
+                        <span class="reg-subtext">Calculated thermal scale</span>
+                      </div>
+                    </div>
+
+                    <div class="risk-gauge-container mt-6">
+                      <div class="gauge-label-row">
+                        <span class="gauge-name">Thermal Threshold Margin (&gt;= 40°C Critical)</span>
+                        <span class="gauge-val" id="hwThresholdDelta">-7.6 °C below alert</span>
+                      </div>
+                      <div class="progress-bar-track">
+                        <div class="progress-bar-fill bg-success" id="hwProgressBar" style="width: 35%;"></div>
+                      </div>
+                    </div>
+
+                    <div class="probability-section mt-6">
+                      <h4 class="sub-heading-sm">Binary Heatwave Probabilities</h4>
+                      <div class="prob-list" id="hwProbList"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card mt-6">
+                  <div class="card-header">
+                    <h3 class="card-title">Temperature & Lag Profiles</h3>
+                    <span class="badge badge-neutral">Thermal Dynamics</span>
+                  </div>
+                  <div class="card-body chart-body-compact">
+                    <canvas id="hwFeatureChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 7: CLASSIFICATION ANALYTICS -->
+        <!-- ============================================================== -->
+        <section id="view-classification" class="page-view">
+          <div class="section-title-bar">
+            <div>
+              <h2 class="section-heading">Classification Models & Performance Analytics</h2>
+              <p class="section-subheading">Rigorous evaluation on chronological out-of-time test splits across all five disaster categories</p>
+            </div>
+            <div class="filter-actions">
+              <select id="clfDisasterFilter" class="form-select form-select-sm" onchange="window.ClassificationAnalytics.filterDisaster(this.value)">
+                <option value="all">All Disasters</option>
+                <option value="earthquakes">Earthquakes</option>
+                <option value="landslide">Landslide</option>
+                <option value="heatwave">Heatwave</option>
+                <option value="drought">Drought</option>
+                <option value="flood">Flood</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- KPI Summary Row -->
+          <div class="kpi-grid mt-4">
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-blue-subtle text-blue">
+                <i data-lucide="award"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Highest Overall Accuracy</span>
+                <h3 class="kpi-value text-blue" id="clfKpiTopAcc">92.03%</h3>
+                <span class="kpi-trend text-muted">Heatwave (XGBoost)</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-emerald-subtle text-emerald">
+                <i data-lucide="check-check"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Top Drought Classifier</span>
+                <h3 class="kpi-value text-emerald">83.81%</h3>
+                <span class="kpi-trend text-muted">F1: 0.831 (XGBoost 4-Class)</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-purple-subtle text-purple">
+                <i data-lucide="activity"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Top Earthquake Classifier</span>
+                <h3 class="kpi-value text-purple">81.49%</h3>
+                <span class="kpi-trend text-muted">F1: 0.818 (Random Forest)</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-cyan-subtle text-cyan">
+                <i data-lucide="shield-check"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Tested Algorithms</span>
+                <h3 class="kpi-value text-cyan">4 Architectures</h3>
+                <span class="kpi-trend text-muted">LogReg, DT, RF, XGB</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comprehensive Comparison Chart -->
+          <div class="card mt-6">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3 class="card-title">Classification Algorithm Benchmark (F1-Score)</h3>
+                <p class="card-subtitle">Comparing Logistic Regression, Decision Tree, Random Forest, and XGBoost per domain</p>
+              </div>
+            </div>
+            <div class="card-body chart-body">
+              <canvas id="clfComparisonChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Interactive Confusion Matrix Viewer -->
+          <div class="card mt-6">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3 class="card-title">Interactive Confusion Matrix & Error Heatmap</h3>
+                <p class="card-subtitle">Examine true positives, false alarms, and class misclassifications for each fitted model</p>
+              </div>
+              <div class="card-actions flex-wrap gap-2">
+                <select id="cmDisasterSelect" class="form-select form-select-sm" onchange="window.ClassificationAnalytics.renderSelectedCM()">
+                  <option value="earthquakes">Earthquakes</option>
+                  <option value="landslide">Landslide</option>
+                  <option value="heatwave">Heatwave</option>
+                  <option value="drought" selected>Drought</option>
+                  <option value="flood">Flood</option>
+                </select>
+                <select id="cmModelSelect" class="form-select form-select-sm" onchange="window.ClassificationAnalytics.renderSelectedCM()">
+                  <option value="Random Forest">Random Forest</option>
+                  <option value="XGBoost" selected>XGBoost</option>
+                  <option value="Decision Tree">Decision Tree</option>
+                  <option value="Logistic Regression">Logistic Regression</option>
+                </select>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="cm-display-grid">
+                <div class="cm-table-pane" id="cmTablePane">
+                  <!-- Confusion Matrix Table dynamically built -->
+                </div>
+                <div class="cm-plot-pane" id="cmPlotPane">
+                  <h4 class="sub-heading-sm mb-3">Saved Matplotlib Heatmap Plot</h4>
+                  <img id="cmPlotImg" src="" alt="Confusion Matrix Plot" class="cm-plot-preview">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full Performance Table -->
+          <div class="card mt-6">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3 class="card-title">Official Classification Results Table</h3>
+                <p class="card-subtitle">Accuracy, Precision, Recall, and Weighted F1-Scores directly from results/classification_results.csv</p>
+              </div>
+              <button class="btn btn-sm btn-outline" onclick="window.ClassificationAnalytics.exportCSV()">
+                <i data-lucide="download"></i> Download CSV
+              </button>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="data-table" id="clfResultsTable">
+                  <thead>
+                    <tr>
+                      <th>Disaster Domain</th>
+                      <th>Model Architecture</th>
+                      <th>Accuracy</th>
+                      <th>Precision (Weighted)</th>
+                      <th>Recall (Weighted)</th>
+                      <th>F1-Score (Weighted)</th>
+                      <th>Performance Tier</th>
+                    </tr>
+                  </thead>
+                  <tbody id="clfResultsBody">
+                    <!-- Loaded dynamically from server /api/results -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature Importance Section -->
+          <div class="card mt-6">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3 class="card-title">Feature Importance Ranking</h3>
+                <p class="card-subtitle">Extracted Gini/Gain feature importance weights from fitted ensemble models</p>
+              </div>
+              <select id="fiDisasterSelect" class="form-select form-select-sm" onchange="window.ClassificationAnalytics.loadFeatureImportance(this.value)">
+                <option value="earthquakes">Earthquakes</option>
+                <option value="landslide">Landslide</option>
+                <option value="heatwave">Heatwave</option>
+                <option value="drought" selected>Drought</option>
+                <option value="flood">Flood</option>
+              </select>
+            </div>
+            <div class="card-body chart-body">
+              <canvas id="clfFeatureImportanceChart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 8: REGRESSION ANALYTICS -->
+        <!-- ============================================================== -->
+        <section id="view-regression" class="page-view">
+          <div class="section-title-bar">
+            <div>
+              <h2 class="section-heading">Regression Models & Continuous Hazard Metrics</h2>
+              <p class="section-subheading">Evaluating continuous metrics: MAE, RMSE, and R² explained variance across all domains</p>
+            </div>
+            <div class="filter-actions">
+              <select id="regDisasterFilter" class="form-select form-select-sm" onchange="window.RegressionAnalytics.filterDisaster(this.value)">
+                <option value="all">All Disasters</option>
+                <option value="earthquakes">Earthquakes</option>
+                <option value="landslide">Landslide</option>
+                <option value="heatwave">Heatwave</option>
+                <option value="drought">Drought</option>
+                <option value="flood">Flood</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- KPI Summary Row -->
+          <div class="kpi-grid mt-4">
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-emerald-subtle text-emerald">
+                <i data-lucide="trending-up"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Highest R² Score</span>
+                <h3 class="kpi-value text-emerald">0.8103</h3>
+                <span class="kpi-trend text-muted">Drought (SPEI-3 Regressor)</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-rose-subtle text-rose">
+                <i data-lucide="thermometer"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Thermal Prediction Accuracy</span>
+                <h3 class="kpi-value text-rose">MAE 1.32°C</h3>
+                <span class="kpi-trend text-muted">R²: 0.746 (Heatwave TMAX)</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-purple-subtle text-purple">
+                <i data-lucide="activity"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Seismic Magnitude Error</span>
+                <h3 class="kpi-value text-purple">MAE 0.177 M</h3>
+                <span class="kpi-trend text-muted">R²: 0.536 (Earthquake Quakes)</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-blue-subtle text-blue">
+                <i data-lucide="bar-chart-2"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Algorithms Benchmarked</span>
+                <h3 class="kpi-value text-blue">4 Regressors</h3>
+                <span class="kpi-trend text-muted">Linear, DT, RF, XGB</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Regression Charts -->
+          <div class="chart-row-2 mt-6">
+            <div class="card chart-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h3 class="card-title">R² Score Comparison Across Models</h3>
+                  <p class="card-subtitle">Higher values indicate better explained variance</p>
+                </div>
+              </div>
+              <div class="card-body chart-body">
+                <canvas id="regR2Chart"></canvas>
+              </div>
+            </div>
+
+            <div class="card chart-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h3 class="card-title">Mean Absolute Error (MAE) Comparison</h3>
+                  <p class="card-subtitle">Lower values indicate tighter prediction residuals</p>
+                </div>
+              </div>
+              <div class="card-body chart-body">
+                <canvas id="regMaeChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Official Regression Results Table -->
+          <div class="card mt-6">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3 class="card-title">Official Regression Metrics Table</h3>
+                <p class="card-subtitle">MAE, RMSE, and R² scores loaded directly from results/regression_results.csv</p>
+              </div>
+              <button class="btn btn-sm btn-outline" onclick="window.RegressionAnalytics.exportCSV()">
+                <i data-lucide="download"></i> Download CSV
+              </button>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="data-table" id="regResultsTable">
+                  <thead>
+                    <tr>
+                      <th>Disaster Domain</th>
+                      <th>Target Variable</th>
+                      <th>Model Architecture</th>
+                      <th>Mean Absolute Error (MAE)</th>
+                      <th>Root Mean Squared Error (RMSE)</th>
+                      <th>R² Score</th>
+                      <th>Variance Rating</th>
+                    </tr>
+                  </thead>
+                  <tbody id="regResultsBody">
+                    <!-- Populated via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 9: DATASET MANAGEMENT -->
+        <!-- ============================================================== -->
+        <section id="view-datasets" class="page-view">
+          <div class="section-title-bar">
+            <div>
+              <h2 class="section-heading">Dataset Management & Corpora Catalog</h2>
+              <p class="section-subheading">Inspect, search, preview, and download the verified clean and raw datasets</p>
+            </div>
+            <div class="header-actions">
+              <input type="text" id="datasetSearchInput" class="form-input form-input-sm" placeholder="Search datasets..." oninput="window.DatasetManager.filter(this.value)">
+            </div>
+          </div>
+
+          <!-- Dataset KPI Summary -->
+          <div class="kpi-grid mt-4">
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-blue-subtle text-blue">
+                <i data-lucide="check-circle"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Clean Processed Datasets</span>
+                <h3 class="kpi-value text-blue">5 Corpora</h3>
+                <span class="kpi-trend text-success">0 Null Values • 100% Validated</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-amber-subtle text-amber">
+                <i data-lucide="archive"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Raw Historical Archives</span>
+                <h3 class="kpi-value text-amber">12 Files</h3>
+                <span class="kpi-trend text-muted">Preserved Source Files</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-cyan-subtle text-cyan">
+                <i data-lucide="database"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Total Processed Observations</span>
+                <h3 class="kpi-value text-cyan">338,184</h3>
+                <span class="kpi-trend text-muted">Time-Ordered & Chronological</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-purple-subtle text-purple">
+                <i data-lucide="hard-drive"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Total Storage Footprint</span>
+                <h3 class="kpi-value text-purple">~120 MB</h3>
+                <span class="kpi-trend text-muted">CSV & Joblib Model Bundles</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dataset Filter Pills -->
+          <div class="dataset-filter-bar mt-6">
+            <button class="pill-filter active" onclick="window.DatasetManager.setCategory('all', this)">All Datasets</button>
+            <button class="pill-filter" onclick="window.DatasetManager.setCategory('processed', this)">Clean Processed Only</button>
+            <button class="pill-filter" onclick="window.DatasetManager.setCategory('earthquakes', this)">Earthquakes</button>
+            <button class="pill-filter" onclick="window.DatasetManager.setCategory('landslide', this)">Landslide</button>
+            <button class="pill-filter" onclick="window.DatasetManager.setCategory('heatwave', this)">Heatwave</button>
+            <button class="pill-filter" onclick="window.DatasetManager.setCategory('drought', this)">Drought</button>
+            <button class="pill-filter" onclick="window.DatasetManager.setCategory('flood', this)">Flood</button>
+          </div>
+
+          <!-- Datasets Table -->
+          <div class="card mt-4">
+            <div class="card-header">
+              <h3 class="card-title">Available Datasets in Local Storage</h3>
+              <span class="badge badge-neutral" id="datasetCountBadge">17 Datasets</span>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="data-table" id="datasetsTable">
+                  <thead>
+                    <tr>
+                      <th>Dataset Name</th>
+                      <th>Domain</th>
+                      <th>Corpus Type</th>
+                      <th>Rows</th>
+                      <th>Cols</th>
+                      <th>File Size</th>
+                      <th>Missing Values</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="datasetsTableBody">
+                    <!-- Populated via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 10: RESULTS AND REPORTS -->
+        <!-- ============================================================== -->
+        <section id="view-results" class="page-view">
+          <div class="section-title-bar">
+            <div>
+              <h2 class="section-heading">Results, Reports & Visual Artifacts</h2>
+              <p class="section-subheading">Executive summary report, evaluation metrics export, and full high-resolution plot gallery</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-primary" onclick="window.print()">
+                <i data-lucide="printer"></i> Print Executive Report
+              </button>
+            </div>
+          </div>
+
+          <!-- Report Highlights Summary Card -->
+          <div class="card mt-4">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3 class="card-title">Executive Environmental Intelligence Summary</h3>
+                <p class="card-subtitle">Comprehensive assessment of multi-hazard Machine Learning model readiness</p>
+              </div>
+              <span class="badge badge-success">Production Verified</span>
+            </div>
+            <div class="card-body">
+              <div class="report-summary-grid">
+                <div class="report-col">
+                  <h4 class="report-col-title">Project Mission & Architecture</h4>
+                  <p class="text-sm text-muted">
+                    DISASTER AI unifies 5 disparate environmental hazard monitoring domains into a cohesive, production-grade intelligence suite. Models utilize strict chronological 80/20 train-test splits with no data leakage.
+                  </p>
+                  <ul class="report-checklist mt-3">
+                    <li><i data-lucide="check" class="text-success"></i> <strong>Flood:</strong> 119,218 clean records, Random Forest F1: 0.651, XGBoost Regressor R²: 0.182.</li>
+                    <li><i data-lucide="check" class="text-success"></i> <strong>Earthquake:</strong> 7,129 clean records, Random Forest F1: 0.818, Random Forest Regressor R²: 0.536.</li>
+                    <li><i data-lucide="check" class="text-success"></i> <strong>Landslide:</strong> 10,170 clean records, Logistic Regression F1: 0.574.</li>
+                  </ul>
+                </div>
+
+                <div class="report-col">
+                  <h4 class="report-col-title">Climatic Model Performance</h4>
+                  <p class="text-sm text-muted">
+                    Drought and Heatwave prediction demonstrate outstanding predictive stability with strong variance explanation.
+                  </p>
+                  <ul class="report-checklist mt-3">
+                    <li><i data-lucide="check" class="text-success"></i> <strong>Drought:</strong> 150,000 clean records, Random Forest Accuracy: 83.81% (XGBoost F1: 0.831), Random Forest Regressor R²: 0.829 (MAE: 0.292).</li>
+                    <li><i data-lucide="check" class="text-success"></i> <strong>Heatwave:</strong> 51,662 clean records, Random Forest Accuracy: 92.03%, XGBoost Regressor R²: 0.746 (MAE: 1.42°C).</li>
+                    <li><i data-lucide="check" class="text-success"></i> <strong>Zero Synthetic Fill:</strong> 100% of metrics derived from verified training runs.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="report-actions-row mt-6 pt-4 border-t flex-wrap gap-3">
+                <button class="btn btn-outline" onclick="window.ResultsManager.downloadClassificationCSV()">
+                  <i data-lucide="file-spreadsheet"></i> Export Classification Results (CSV)
+                </button>
+                <button class="btn btn-outline" onclick="window.ResultsManager.downloadRegressionCSV()">
+                  <i data-lucide="file-spreadsheet"></i> Export Regression Results (CSV)
+                </button>
+                <button class="btn btn-outline" onclick="window.ResultsManager.exportFullJson()">
+                  <i data-lucide="file-code"></i> Export Full Results (JSON)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Evaluation Plot Gallery -->
+          <div class="section-title-bar mt-8">
+            <div>
+              <h2 class="section-heading">Saved Matplotlib Evaluation Plots</h2>
+              <p class="section-subheading">All 25 generated confusion matrices, F1-score comparisons, and R² charts from results/plots/</p>
+            </div>
+          </div>
+
+          <div class="plots-gallery-grid" id="plotsGalleryGrid">
+            <!-- Dynamically populated from /api/results plots list -->
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 13: LOGIN HISTORY (admin only) -->
+        <!-- ============================================================== -->
+        <section id="view-login-history" class="page-view">
+          <div class="section-title-bar">
+            <div>
+              <h2 class="section-heading">Login History</h2>
+              <p class="section-subheading">Authentication audit trail - every sign-in attempt (success and failure) persisted in the relational database</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-outline" onclick="window.LoginHistory.load()">
+                <i data-lucide="refresh-cw"></i> Refresh
+              </button>
+            </div>
+          </div>
+
+          <!-- Attempt KPI summary (admins only) -->
+          <div class="kpi-grid mt-4">
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-blue-subtle text-blue">
+                <i data-lucide="list"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Total Attempts</span>
+                <h3 class="kpi-value text-blue" id="lhStatTotal">0</h3>
+                <span class="kpi-trend text-muted">Latest 200 from login_logs</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-emerald-subtle text-emerald">
+                <i data-lucide="check-circle-2"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Successful</span>
+                <h3 class="kpi-value text-emerald" id="lhStatSuccess">0</h3>
+                <span class="kpi-trend text-muted">status = success</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-rose-subtle text-rose">
+                <i data-lucide="alert-octagon"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Failed</span>
+                <h3 class="kpi-value text-rose" id="lhStatFailed">0</h3>
+                <span class="kpi-trend text-muted">status = failed</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Status filter -->
+          <div class="card mt-6">
+            <div class="card-body">
+              <div class="disaster-filter-grid">
+                <div class="form-group">
+                  <label for="lhStatusFilter">Status</label>
+                  <select id="lhStatusFilter" class="form-select">
+                    <option value="">All attempts</option>
+                    <option value="success">Successful only</option>
+                    <option value="failed">Failed only</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>&nbsp;</label>
+                  <button class="btn btn-outline" onclick="window.LoginHistory.resetFilters()">
+                    <i data-lucide="x-circle"></i> Reset Filters
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Login attempts table -->
+          <div class="card mt-4">
+            <div class="card-header">
+              <h3 class="card-title">Authentication Attempts</h3>
+              <span class="badge badge-neutral" id="lhCountBadge">0 Entries</span>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Timestamp</th>
+                      <th>Email</th>
+                      <th>User</th>
+                      <th>Status</th>
+                      <th>IP Address</th>
+                      <th>Device / User-Agent</th>
+                    </tr>
+                  </thead>
+                  <tbody id="lhTableBody">
+                    <!-- Populated via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 11: DISASTER RECORDS (CRUD) -->
+        <!-- ============================================================== -->
+        <section id="view-disasters" class="page-view">
+          <div class="section-title-bar">
+            <div>
+              <h2 class="section-heading">Disaster Records Registry</h2>
+              <p class="section-subheading">Create, track, update and archive disaster incidents persisted in the relational database</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-outline" onclick="window.DisasterRecords.load()">
+                <i data-lucide="refresh-cw"></i> Refresh
+              </button>
+              <button class="btn btn-primary" onclick="window.DisasterRecords.openCreate()">
+                <i data-lucide="plus"></i> Add New Disaster
+              </button>
+            </div>
+          </div>
+
+          <!-- Records KPI summary (computed from the fetched records) -->
+          <div class="kpi-grid mt-4">
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-blue-subtle text-blue">
+                <i data-lucide="clipboard-list"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Total Records</span>
+                <h3 class="kpi-value text-blue" id="drStatTotal">0</h3>
+                <span class="kpi-trend text-muted">Stored in SQL Database</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-amber-subtle text-amber">
+                <i data-lucide="activity"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Active Incidents</span>
+                <h3 class="kpi-value text-amber" id="drStatActive">0</h3>
+                <span class="kpi-trend text-muted">Status = Active</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-rose-subtle text-rose">
+                <i data-lucide="alert-triangle"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">High / Critical</span>
+                <h3 class="kpi-value text-rose" id="drStatSevere">0</h3>
+                <span class="kpi-trend text-muted">Severity High or Critical</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-purple-subtle text-purple">
+                <i data-lucide="users"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Affected People</span>
+                <h3 class="kpi-value text-purple" id="drStatAffected">0</h3>
+                <span class="kpi-trend text-muted">Cumulative Reported Impact</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Search + filters -->
+          <div class="card mt-6">
+            <div class="card-body">
+              <div class="disaster-filter-grid">
+                <div class="form-group">
+                  <label for="drSearchInput">Search</label>
+                  <input type="text" id="drSearchInput" class="form-input" placeholder="Search by title or location...">
+                </div>
+                <div class="form-group">
+                  <label for="drTypeFilter">Disaster Type</label>
+                  <select id="drTypeFilter" class="form-select">
+                    <option value="">All types</option>
+                    <option value="earthquake">Earthquake</option>
+                    <option value="landslide">Landslide</option>
+                    <option value="heatwave">Heatwave</option>
+                    <option value="drought">Drought</option>
+                    <option value="flood">Flood</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="drSeverityFilter">Severity</label>
+                  <select id="drSeverityFilter" class="form-select">
+                    <option value="">All severities</option>
+                    <option value="Low">Low</option>
+                    <option value="Moderate">Moderate</option>
+                    <option value="High">High</option>
+                    <option value="Critical">Critical</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>&nbsp;</label>
+                  <button class="btn btn-outline" onclick="window.DisasterRecords.resetFilters()">
+                    <i data-lucide="x-circle"></i> Reset Filters
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Records table -->
+          <div class="card mt-4">
+            <div class="card-header">
+              <h3 class="card-title">Disaster Incident Records</h3>
+              <span class="badge badge-neutral" id="drCountBadge">0 Records</span>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Title</th>
+                      <th>Type</th>
+                      <th>Location</th>
+                      <th>Severity</th>
+                      <th>Event Date</th>
+                      <th>Affected</th>
+                      <th>Status</th>
+                      <th>Created By</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="drTableBody">
+                    <!-- Populated via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- VIEW 12: DISASTER GIS MAP (Leaflet + OpenStreetMap) -->
+        <!-- ============================================================== -->
+        <section id="view-map" class="page-view">
+          <div class="section-title-bar">
+            <div>
+              <h2 class="section-heading">Disaster GIS Map</h2>
+              <p class="section-subheading">Geospatial distribution of disaster records — OpenStreetMap base layer with a live disaster point layer</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-outline" onclick="window.DisasterMap.fitToMarkers()">
+                <i data-lucide="maximize"></i> Fit All Markers
+              </button>
+              <button class="btn btn-outline" onclick="window.DisasterMap.load()">
+                <i data-lucide="refresh-cw"></i> Refresh Markers
+              </button>
+            </div>
+          </div>
+
+          <!-- Map statistics (computed from accessible database records) -->
+          <div class="kpi-grid mt-4">
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-blue-subtle text-blue">
+                <i data-lucide="map-pin"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Total Mapped</span>
+                <h3 class="kpi-value text-blue" id="mapStatTotal">0</h3>
+                <span class="kpi-trend text-muted">Currently Mapped Records</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-purple-subtle text-purple">
+                <i data-lucide="activity"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Earthquakes</span>
+                <h3 class="kpi-value text-purple" id="mapStatEarthquake">0</h3>
+                <span class="kpi-trend text-muted">Seismic Events</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-blue-subtle text-blue">
+                <i data-lucide="waves"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Floods</span>
+                <h3 class="kpi-value text-blue" id="mapStatFlood">0</h3>
+                <span class="kpi-trend text-muted">Inundation Events</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-amber-subtle text-amber">
+                <i data-lucide="mountain"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Landslides</span>
+                <h3 class="kpi-value text-amber" id="mapStatLandslide">0</h3>
+                <span class="kpi-trend text-muted">Slope Failures</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-icon-box bg-rose-subtle text-rose">
+                <i data-lucide="sun-medium"></i>
+              </div>
+              <div class="kpi-content">
+                <span class="kpi-label">Heat &amp; Drought</span>
+                <h3 class="kpi-value text-rose" id="mapStatWeather">0</h3>
+                <span class="kpi-trend text-muted">Heatwaves + Droughts</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Map filters -->
+          <div class="card mt-6">
+            <div class="card-body">
+              <div class="map-filter-grid">
+                <div class="form-group">
+                  <label for="mapSearchInput">Search by Location</label>
+                  <input type="text" id="mapSearchInput" class="form-input" placeholder="Search by location or title...">
+                </div>
+                <div class="form-group">
+                  <label for="mapTypeFilter">Disaster Type</label>
+                  <select id="mapTypeFilter" class="form-select">
+                    <option value="">All types</option>
+                    <option value="earthquake">Earthquake</option>
+                    <option value="landslide">Landslide</option>
+                    <option value="heatwave">Heatwave</option>
+                    <option value="drought">Drought</option>
+                    <option value="flood">Flood</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="mapSeverityFilter">Severity</label>
+                  <select id="mapSeverityFilter" class="form-select">
+                    <option value="">All severities</option>
+                    <option value="Low">Low</option>
+                    <option value="Moderate">Moderate</option>
+                    <option value="High">High</option>
+                    <option value="Critical">Critical</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="mapStatusFilter">Status</label>
+                  <select id="mapStatusFilter" class="form-select">
+                    <option value="">All statuses</option>
+                    <option value="Active">Active</option>
+                    <option value="Monitoring">Monitoring</option>
+                    <option value="Resolved">Resolved</option>
+                    <option value="Archived">Archived</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>&nbsp;</label>
+                  <button class="btn btn-outline" onclick="window.DisasterMap.resetFilters()">
+                    <i data-lucide="x-circle"></i> Reset Filters
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- GIS map -->
+          <div class="card mt-4">
+            <div class="card-header">
+              <h3 class="card-title">Geospatial Disaster Point Layer</h3>
+              <div class="flex items-center gap-3">
+                <span class="badge badge-neutral" id="mapCountBadge">0 Markers</span>
+                <span class="badge badge-blue" id="mapSourceBadge">OpenStreetMap</span>
+              </div>
+            </div>
+            <div class="card-body p-0">
+              <div class="map-shell">
+                <div id="disasterMap" class="map-canvas"></div>
+
+                <!-- Loading / empty / error overlay -->
+                <div class="map-state-overlay hidden" id="mapStateOverlay">
+                  <div class="map-state-box" id="mapStateBox">
+                    <span class="table-spinner" id="mapStateSpinner"></span>
+                    <span id="mapStateText">Loading map data...</span>
+                  </div>
+                </div>
+
+                <!-- Map legend -->
+                <div class="map-legend" id="mapLegend">
+                  <div class="map-legend-head">
+                    <span><i data-lucide="layers"></i> Legend</span>
+                    <button class="map-legend-toggle" type="button" id="mapLegendToggle" aria-label="Toggle legend">
+                      <i data-lucide="chevron-down"></i>
+                    </button>
+                  </div>
+                  <div class="map-legend-body" id="mapLegendBody">
+                    <div class="map-legend-section">
+                      <span class="map-legend-title">Disaster Type (marker colour)</span>
+                      <div class="map-legend-items">
+                        <div class="map-legend-item"><span class="ml-dot" style="--ml-color:#7c3aed">EQ</span> Earthquake</div>
+                        <div class="map-legend-item"><span class="ml-dot" style="--ml-color:#d97706">LS</span> Landslide</div>
+                        <div class="map-legend-item"><span class="ml-dot" style="--ml-color:#e11d48">HW</span> Heatwave</div>
+                        <div class="map-legend-item"><span class="ml-dot" style="--ml-color:#0891b2">DR</span> Drought</div>
+                        <div class="map-legend-item"><span class="ml-dot" style="--ml-color:#2563eb">FL</span> Flood</div>
+                      </div>
+                    </div>
+                    <div class="map-legend-section">
+                      <span class="map-legend-title">Severity (ring colour &amp; size)</span>
+                      <div class="map-legend-items">
+                        <div class="map-legend-item"><span class="ml-ring ml-ring-sm" style="--ml-ring:#22c55e"></span> Low</div>
+                        <div class="map-legend-item"><span class="ml-ring ml-ring-md" style="--ml-ring:#eab308"></span> Moderate</div>
+                        <div class="map-legend-item"><span class="ml-ring ml-ring-lg" style="--ml-ring:#f97316"></span> High</div>
+                        <div class="map-legend-item"><span class="ml-ring ml-ring-xl" style="--ml-ring:#dc2626"></span> Critical</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: DATASET PREVIEW -->
+  <div class="modal-backdrop hidden" id="datasetModal">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title" id="modalDatasetTitle">Dataset Preview</h3>
+            <span class="text-sm text-muted" id="modalDatasetMeta">Showing first 20 records</span>
+          </div>
+          <button class="modal-close-btn" onclick="window.DatasetManager.closeModal()">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="schema-tags-container mb-4" id="modalSchemaTags">
+            <!-- Column tags -->
+          </div>
+          <div class="table-responsive modal-table-scroll">
+            <table class="data-table" id="modalPreviewTable">
+              <thead id="modalTableHead"></thead>
+              <tbody id="modalTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" onclick="window.DatasetManager.closeModal()">Close</button>
+          <a href="#" class="btn btn-primary" id="modalDownloadBtn">
+            <i data-lucide="download"></i> Download Full CSV
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: IMAGE PREVIEW -->
+  <div class="modal-backdrop hidden" id="imageModal" onclick="window.ResultsManager.closeImageModal()">
+    <div class="modal-dialog modal-lg" onclick="event.stopPropagation()">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title" id="imageModalTitle">Evaluation Plot</h3>
+          <button class="modal-close-btn" onclick="window.ResultsManager.closeImageModal()">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-body text-center p-4">
+          <img id="imageModalSrc" src="" alt="Plot View" class="modal-full-img">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DISASTER RECORD FORM (CREATE / EDIT) -->
+  <div class="modal-backdrop hidden" id="disasterFormModal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title" id="disasterFormTitle">Add New Disaster Record</h3>
+            <span class="text-sm text-muted" id="disasterFormSubtitle">Provide the incident details below</span>
+          </div>
+          <button class="modal-close-btn" onclick="window.DisasterRecords.closeFormModal()">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-error-banner hidden" id="disasterFormError"></div>
+          <form id="disasterForm" novalidate onsubmit="event.preventDefault(); window.DisasterRecords.submitForm();">
+            <input type="hidden" id="drRecordId">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="drTitle">Title <span class="required">*</span></label>
+                <input type="text" id="drTitle" class="form-input" maxlength="200" placeholder="e.g. Karachi Flash Flooding">
+                <span class="form-error-text" id="drTitleError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="drDisasterType">Disaster Type <span class="required">*</span></label>
+                <select id="drDisasterType" class="form-select">
+                  <option value="">Select a type...</option>
+                  <option value="earthquake">Earthquake</option>
+                  <option value="landslide">Landslide</option>
+                  <option value="heatwave">Heatwave</option>
+                  <option value="drought">Drought</option>
+                  <option value="flood">Flood</option>
+                </select>
+                <span class="form-error-text" id="drDisasterTypeError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="drLocation">Location <span class="required">*</span></label>
+                <input type="text" id="drLocation" class="form-input" maxlength="255" placeholder="City, Region or Site name">
+                <span class="form-error-text" id="drLocationError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="drSeverity">Severity <span class="required">*</span></label>
+                <select id="drSeverity" class="form-select">
+                  <option value="">Select severity...</option>
+                  <option value="Low">Low</option>
+                  <option value="Moderate">Moderate</option>
+                  <option value="High">High</option>
+                  <option value="Critical">Critical</option>
+                </select>
+                <span class="form-error-text" id="drSeverityError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="drLatitude">Latitude <span class="required">*</span></label>
+                <input type="number" id="drLatitude" class="form-input" step="any" min="-90" max="90" placeholder="-90 to 90">
+                <span class="form-error-text" id="drLatitudeError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="drLongitude">Longitude <span class="required">*</span></label>
+                <input type="number" id="drLongitude" class="form-input" step="any" min="-180" max="180" placeholder="-180 to 180">
+                <span class="form-error-text" id="drLongitudeError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="drEventDate">Event Date</label>
+                <input type="date" id="drEventDate" class="form-input">
+                <span class="form-error-text" id="drEventDateError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="drAffectedPeople">Affected People</label>
+                <input type="number" id="drAffectedPeople" class="form-input" min="0" step="1" placeholder="0">
+                <span class="form-error-text" id="drAffectedPeopleError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="drStatus">Status</label>
+                <select id="drStatus" class="form-select">
+                  <option value="Active">Active</option>
+                  <option value="Monitoring">Monitoring</option>
+                  <option value="Resolved">Resolved</option>
+                  <option value="Archived">Archived</option>
+                </select>
+                <span class="form-error-text" id="drStatusError"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="drDescription">Description</label>
+              <textarea id="drDescription" class="form-input" rows="4" maxlength="5000" placeholder="Situation overview, response actions, impact summary..."></textarea>
+              <span class="form-error-text" id="drDescriptionError"></span>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" onclick="window.DisasterRecords.closeFormModal()">Cancel</button>
+          <button class="btn btn-primary" id="drSaveBtn" onclick="window.DisasterRecords.submitForm()">
+            <i data-lucide="save"></i> <span id="drSaveBtnLabel">Save Record</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DISASTER RECORD DETAILS -->
+  <div class="modal-backdrop hidden" id="disasterViewModal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title" id="disasterViewTitle">Disaster Record Details</h3>
+            <span class="text-sm text-muted" id="disasterViewSubtitle"></span>
+          </div>
+          <button class="modal-close-btn" onclick="window.DisasterRecords.closeViewModal()">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-body" id="drViewBody">
+          <!-- Populated via JS -->
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" onclick="window.DisasterRecords.closeViewModal()">Close</button>
+          <button class="btn btn-primary" id="drViewEditBtn">
+            <i data-lucide="pencil"></i> Edit Record
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DELETE CONFIRMATION -->
+  <div class="modal-backdrop hidden" id="disasterDeleteModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title text-danger">Delete Disaster Record</h3>
+          <button class="modal-close-btn" onclick="window.DisasterRecords.closeDeleteModal()">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p class="text-sm">
+            Are you sure you want to permanently delete
+            <strong id="drDeleteName">this record</strong>?
+          </p>
+          <div class="form-error-banner hidden mt-3" id="disasterDeleteError"></div>
+          <p class="form-hint mt-2">This action cannot be undone.</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" onclick="window.DisasterRecords.closeDeleteModal()">Cancel</button>
+          <button class="btn btn-danger" id="drConfirmDeleteBtn" onclick="window.DisasterRecords.confirmDelete()">
+            <i data-lucide="trash-2"></i> Delete Permanently
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER FOR NOTIFICATIONS -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- SCRIPT FILES -->
+  <script src="js/api.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/flood.js"></script>
+  <script src="js/earthquake.js"></script>
+  <script src="js/landslide.js"></script>
+  <script src="js/drought.js"></script>
+  <script src="js/heatwave.js"></script>
+  <script src="js/classification.js"></script>
+  <script src="js/regression.js"></script>
+  <script src="js/datasets.js"></script>
+  <script src="js/disasters.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/results.js"></script>
+  <script src="js/login_history.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    // Initialize Lucide icons on load
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+{
+  "disasters": {
+    "earthquakes": {
+      "n_features": 22,
+      "features": [
+        "latitude",
+        "longitude",
+        "depth",
+        "nst",
+        "gap",
+        "rms",
+        "depthError",
+        "year",
+        "month",
+        "day",
+        "hour",
+        "day_of_year",
+        "sin_hour",
+        "cos_hour",
+        "sin_doy",
+        "cos_doy",
+        "geo_x",
+        "geo_y",
+        "geo_z",
+        "log_depth",
+        "log_nst",
+        "nst_gap_ratio"
+      ],
+      "classifier_slots": [
+        "Logistic Regression",
+        "Decision Tree",
+        "Random Forest",
+        "XGBoost"
+      ],
+      "regressor_slots": [
+        "Linear Regression",
+        "Decision Tree Regressor",
+        "Random Forest Regressor",
+        "XGBoost Regressor"
+      ],
+      "classifier_types": {
+        "Logistic Regression": "Pipeline",
+        "Decision Tree": "DecisionTreeClassifier",
+        "Random Forest": "RandomForestClassifier",
+        "XGBoost": "WeightedDecisionClassifier"
+      },
+      "regressor_types": {
+        "Linear Regression": "Pipeline",
+        "Decision Tree Regressor": "DecisionTreeRegressor",
+        "Random Forest Regressor": "RandomForestRegressor",
+        "XGBoost Regressor": "XGBRegressor"
+      },
+      "earthquakes_xgboost_wrapper": {
+        "wrapper": "WeightedDecisionClassifier",
+        "inner": "XGBClassifier",
+        "class_weight_vector": [
+          0.8,
+          0.4,
+          2.5
+        ]
+      }
+    },
+    "landslide": {
+      "n_features": 64,
+      "features": [
+        "latitude",
+        "longitude",
+        "geo_x",
+        "geo_y",
+        "geo_z",
+        "abs_lat",
+        "year",
+        "month",
+        "day",
+        "day_of_year",
+        "sin_month",
+        "cos_month",
+        "sin_doy",
+        "cos_doy",
+        "landslide_category",
+        "landslide_trigger",
+        "landslide_setting",
+        "location_accuracy",
+        "country_name",
+        "landslide_category_freq",
+        "landslide_trigger_freq",
+        "landslide_setting_freq",
+        "location_accuracy_freq",
+        "country_name_freq",
+        "log_admin_pop",
+        "pop_is_zero",
+        "ohe_landslide_category_Other",
+        "ohe_landslide_category_complex",
+        "ohe_landslide_category_debris_flow",
+        "ohe_landslide_category_landslide",
+        "ohe_landslide_category_mudslide",
+        "ohe_landslide_category_other",
+        "ohe_landslide_category_rock_fall",
+        "ohe_landslide_trigger_Other",
+        "ohe_landslide_trigger_construction",
+        "ohe_landslide_trigger_continuous_rain",
+        "ohe_landslide_trigger_downpour",
+        "ohe_landslide_trigger_earthquake",
+        "ohe_landslide_trigger_flooding",
+        "ohe_landslide_trigger_mining",
+        "ohe_landslide_trigger_monsoon",
+        "ohe_landslide_trigger_rain",
+        "ohe_landslide_trigger_snowfall_snowmelt",
+        "ohe_landslide_trigger_tropical_cyclone",
+        "ohe_landslide_trigger_unknown",
+        "ohe_landslide_setting_Other",
+        "ohe_landslide_setting_Unknown",
+        "ohe_landslide_setting_above_river",
+        "ohe_landslide_setting_above_road",
+        "ohe_landslide_setting_below_road",
+        "ohe_landslide_setting_deforested_slope",
+        "ohe_landslide_setting_mine",
+        "ohe_landslide_setting_natural_slope",
+        "ohe_landslide_setting_other",
+        "ohe_landslide_setting_unknown",
+        "ohe_landslide_setting_urban",
+        "ohe_location_accuracy_10km",
+        "ohe_location_accuracy_1km",
+        "ohe_location_accuracy_25km",
+        "ohe_location_accuracy_50km",
+        "ohe_location_accuracy_5km",
+        "ohe_location_accuracy_Other",
+        "ohe_location_accuracy_exact",
+        "ohe_location_accuracy_unknown"
+      ],
+      "classifier_slots": [
+        "Logistic Regression",
+        "Decision Tree",
+        "Random Forest",
+        "XGBoost"
+      ],
+      "regressor_slots": [
+        "Linear Regression",
+        "Decision Tree Regressor",
+        "Random Forest Regressor",
+        "XGBoost Regressor"
+      ],
+      "classifier_types": {
+        "Logistic Regression": "Pipeline",
+        "Decision Tree": "DecisionTreeClassifier",
+        "Random Forest": "RandomForestClassifier",
+        "XGBoost": "XGBClassifier"
+      },
+      "regressor_types": {
+        "Linear Regression": "Pipeline",
+        "Decision Tree Regressor": "DecisionTreeRegressor",
+        "Random Forest Regressor": "RandomForestRegressor",
+        "XGBoost Regressor": "XGBRegressor"
+      }
+    },
+    "heatwave": {
+      "n_features": 18,
+      "features": [
+        "LATITUDE",
+        "LONGITUDE",
+        "ELEVATION",
+        "year",
+        "month",
+        "day_of_year",
+        "sin_doy",
+        "cos_doy",
+        "tmax_lag1",
+        "tmax_lag2",
+        "tmax_roll3_mean",
+        "tmax_roll7_mean",
+        "tmax_roll14_mean",
+        "tmax_roll7_std",
+        "tmin_lag1",
+        "temp_range_lag1",
+        "prcp_lag1",
+        "prcp_roll7_sum"
+      ],
+      "classifier_slots": [
+        "Logistic Regression",
+        "Decision Tree",
+        "Random Forest",
+        "XGBoost"
+      ],
+      "regressor_slots": [
+        "Linear Regression",
+        "Decision Tree Regressor",
+        "Random Forest Regressor",
+        "XGBoost Regressor"
+      ],
+      "classifier_types": {
+        "Logistic Regression": "Pipeline",
+        "Decision Tree": "DecisionTreeClassifier",
+        "Random Forest": "RandomForestClassifier",
+        "XGBoost": "XGBClassifier"
+      },
+      "regressor_types": {
+        "Linear Regression": "Pipeline",
+        "Decision Tree Regressor": "DecisionTreeRegressor",
+        "Random Forest Regressor": "RandomForestRegressor",
+        "XGBoost Regressor": "XGBRegressor"
+      }
+    },
+    "drought": {
+      "n_features": 24,
+      "features": [
+        "lat",
+        "lon",
+        "year",
+        "month",
+        "day_of_year",
+        "sin_month",
+        "cos_month",
+        "sin_doy",
+        "cos_doy",
+        "SPEI1",
+        "SPEI6",
+        "SPEI12",
+        "SPI1",
+        "SPI3",
+        "SPI6",
+        "SPI12",
+        "water_bal_1",
+        "water_bal_6",
+        "water_bal_12",
+        "spei_trend_1_6",
+        "spi_trend_1_3",
+        "spi_trend_3_6",
+        "spi_mean_1_6",
+        "spei_mean_1_6"
+      ],
+      "classifier_slots": [
+        "Logistic Regression",
+        "Decision Tree",
+        "Random Forest",
+        "XGBoost"
+      ],
+      "regressor_slots": [
+        "Linear Regression",
+        "Decision Tree Regressor",
+        "Random Forest Regressor",
+        "XGBoost Regressor"
+      ],
+      "classifier_types": {
+        "Logistic Regression": "Pipeline",
+        "Decision Tree": "DecisionTreeClassifier",
+        "Random Forest": "RandomForestClassifier",
+        "XGBoost": "XGBClassifier"
+      },
+      "regressor_types": {
+        "Linear Regression": "Pipeline",
+        "Decision Tree Regressor": "DecisionTreeRegressor",
+        "Random Forest Regressor": "RandomForestRegressor",
+        "XGBoost Regressor": "XGBRegressor"
+      }
+    },
+    "flood": {
+      "n_features": 37,
+      "features": [
+        "lat",
+        "lon",
+        "geo_x",
+        "geo_y",
+        "geo_z",
+        "abs_lat",
+        "year",
+        "month",
+        "day",
+        "day_of_year",
+        "sin_month",
+        "cos_month",
+        "sin_doy",
+        "cos_doy",
+        "disaster subtype_code",
+        "country_code",
+        "subregion_code",
+        "region_code",
+        "origin_code",
+        "cpi",
+        "log_cpi",
+        "disaster_subtype_freq",
+        "ohe_disaster_subtype_Coastal flood",
+        "ohe_disaster_subtype_Flash flood",
+        "ohe_disaster_subtype_Flood (General)",
+        "ohe_disaster_subtype_Regional Flood",
+        "ohe_disaster_subtype_Riverine flood",
+        "country_freq",
+        "subregion_freq",
+        "region_freq",
+        "ohe_region_Africa",
+        "ohe_region_Americas",
+        "ohe_region_Asia",
+        "ohe_region_Europe",
+        "ohe_region_Oceania",
+        "ohe_region_Unknown",
+        "origin_freq"
+      ],
+      "classifier_slots": [
+        "Logistic Regression",
+        "Decision Tree",
+        "Random Forest",
+        "XGBoost"
+      ],
+      "regressor_slots": [
+        "Linear Regression",
+        "Decision Tree Regressor",
+        "Random Forest Regressor",
+        "XGBoost Regressor"
+      ],
+      "classifier_types": {
+        "Logistic Regression": "Pipeline",
+        "Decision Tree": "DecisionTreeClassifier",
+        "Random Forest": "RandomForestClassifier",
+        "XGBoost": "XGBClassifier"
+      },
+      "regressor_types": {
+        "Linear Regression": "Pipeline",
+        "Decision Tree Regressor": "DecisionTreeRegressor",
+        "Random Forest Regressor": "RandomForestRegressor",
+        "XGBoost Regressor": "XGBRegressor"
+      }
+    }
+  },
+  "identity_audit": {
+    "earthquakes": {
+      "file_identical_to_backup": false,
+      "slot_changed": [
+        "classifiers['XGBoost'] (type XGBClassifier->WeightedDecisionClassifier)"
+      ],
+      "slot_unchanged": [
+        "classifiers['Logistic Regression']",
+        "classifiers['Decision Tree']",
+        "classifiers['Random Forest']",
+        "regressors['Linear Regression']",
+        "regressors['Decision Tree Regressor']",
+        "regressors['Random Forest Regressor']",
+        "regressors['XGBoost Regressor']"
+      ],
+      "features_unchanged": true,
+      "defaults_unchanged": true
+    },
+    "landslide": {
+      "file_identical_to_backup": true,
+      "slot_changed": [],
+      "slot_unchanged": [
+        "classifiers['Logistic Regression']",
+        "classifiers['Decision Tree']",
+        "classifiers['Random Forest']",
+        "classifiers['XGBoost']",
+        "regressors['Linear Regression']",
+        "regressors['Decision Tree Regressor']",
+        "regressors['Random Forest Regressor']",
+        "regressors['XGBoost Regressor']"
+      ],
+      "features_unchanged": true,
+      "defaults_unchanged": true
+    },
+    "heatwave": {
+      "file_identical_to_backup": false,
+      "slot_changed": [
+        "classifiers['Random Forest'] (hyper-parameters differ)"
+      ],
+      "slot_unchanged": [
+        "classifiers['Logistic Regression']",
+        "classifiers['Decision Tree']",
+        "classifiers['XGBoost']",
+        "regressors['Linear Regression']",
+        "regressors['Decision Tree Regressor']",
+        "regressors['Random Forest Regressor']",
+        "regressors['XGBoost Regressor']"
+      ],
+      "features_unchanged": true,
+      "defaults_unchanged": true
+    },
+    "drought": {
+      "file_identical_to_backup": true,
+      "slot_changed": [],
+      "slot_unchanged": [
+        "classifiers['Logistic Regression']",
+        "classifiers['Decision Tree']",
+        "classifiers['Random Forest']",
+        "classifiers['XGBoost']",
+        "regressors['Linear Regression']",
+        "regressors['Decision Tree Regressor']",
+        "regressors['Random Forest Regressor']",
+        "regressors['XGBoost Regressor']"
+      ],
+      "features_unchanged": true,
+      "defaults_unchanged": true
+    },
+    "flood": {
+      "file_identical_to_backup": true,
+      "slot_changed": [],
+      "slot_unchanged": [
+        "classifiers['Logistic Regression']",
+        "classifiers['Decision Tree']",
+        "classifiers['Random Forest']",
+        "classifiers['XGBoost']",
+        "regressors['Linear Regression']",
+        "regressors['Decision Tree Regressor']",
+        "regressors['Random Forest Regressor']",
+        "regressors['XGBoost Regressor']"
+      ],
+      "features_unchanged": true,
+      "defaults_unchanged": true
+    }
+  },
+  "integrated_slots": [
+    {
+      "disaster": "earthquakes",
+      "slot": "classifiers['XGBoost'] (type XGBClassifier->WeightedDecisionClassifier)"
+    },
+    {
+      "disaster": "heatwave",
+      "slot": "classifiers['Random Forest'] (hyper-parameters differ)"
+    }
+  ],
+  "backup_dir": "models\\production_backup_20261216_014647",
+  "errors": []
+}

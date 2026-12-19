@@ -1,0 +1,27 @@
+{
+  "earthquakes": {
+    "recommended_classification": "balanced_xgb_tuned",
+    "recommended_regression": "rf",
+    "runtime_seconds": 81.9
+  },
+  "landslide": {
+    "recommended_classification": "balanced_xgb_tuned",
+    "recommended_regression": "rf",
+    "runtime_seconds": 103.3
+  },
+  "heatwave": {
+    "recommended_classification": "balanced_rf",
+    "recommended_regression": "linear",
+    "runtime_seconds": 81.3
+  },
+  "flood": {
+    "recommended_classification": "balanced_xgb_tuned",
+    "recommended_regression": "rf",
+    "runtime_seconds": 413.7
+  },
+  "drought": {
+    "recommended_classification": "balanced_rf_selected",
+    "recommended_regression": "rf",
+    "runtime_seconds": 785.8
+  }
+}

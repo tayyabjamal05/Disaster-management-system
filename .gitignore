@@ -1,0 +1,60 @@
+# ============================================================
+# DISASTER AI - Git ignore
+# ============================================================
+
+# --- Environment / secrets ---
+.env
+.env.local
+*.env.local
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Server-side session store ---
+.flask_sessions/
+
+# --- Local SQLite database (contains live application data) ---
+*.db
+*.sqlite
+*.sqlite3
+
+# --- Logs / debug ---
+*.log
+debug.log
+
+# --- Editor / OS ---
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Tooling artifacts ---
+.trae-html-share-packages/
+
+*.csv
+*.joblib
+models/
+processed_data/
+dragout/
+earthquakes/
+flood/
+hatewave/
+landescape/
+notebooks/
+*.db
+*.sqlite
